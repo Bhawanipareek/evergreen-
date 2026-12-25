@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { ArrowRight, MessageCircle, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, MessageCircle, Rocket, X } from "lucide-react";
 import { FULL_CONTACT_INFO } from "@/data/sitePages";
 import type { RobotMood } from "./EvergreenRobot3D";
 
@@ -13,25 +13,31 @@ const EvergreenRobot3D = dynamic(() => import("./EvergreenRobot3D"), {
 
 const QUICK_HELP_LINKS = [
   { label: "Manganese Products", href: "/products" },
-  { label: "Request Bulk Quote", href: "/contact-us" },
-  { label: "Certifications (ISO · FAMI-QS)", href: "/certificates" },
   { label: "About Evergreen Minerals", href: "/about" },
+  { label: "Certifications (ISO · FAMI-QS)", href: "/certificates" },
+  { label: "Media Gallery", href: "/gallery" },
+  { label: "Blogs & Articles", href: "/blogs" },
+  { label: "Request Bulk Quote", href: "/contact-us" },
 ];
 
 export default function EvergreenRobotBuddy() {
+  const router = useRouter();
+
   // Default top-left position (below navbar so it never blocks the brand logo)
   const [pos, setPos] = useState({ x: 14, y: 86 });
   const [mood, setMood] = useState<RobotMood>("idle");
   const [showHelp, setShowHelp] = useState(false);
   const [isBlinking, setIsBlinking] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [clickRipple, setClickRipple] = useState<{ x: number; y: number } | null>(null);
 
   const robotRef = useRef<HTMLDivElement | null>(null);
   const posRef = useRef(pos);
   posRef.current = pos;
 
-  // Normalized -1..1 target passed directly to Three.js useFrame (0 React re-renders on mousemove!)
   const lookTargetRef = useRef({ x: 0.25, y: 0.1 });
+  const flightTiltRef = useRef(0);
+  const flightRafRef = useRef<number>(0);
 
   const dragStateRef = useRef({
     active: false,
@@ -43,7 +49,16 @@ export default function EvergreenRobotBuddy() {
     moved: false,
   });
 
-  const fallTimersRef = useRef<number[]>([]);
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+    if (flightRafRef.current) {
+      window.cancelAnimationFrame(flightRafRef.current);
+      flightRafRef.current = 0;
+    }
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -56,7 +71,10 @@ export default function EvergreenRobotBuddy() {
     };
     clampToViewport();
     window.addEventListener("resize", clampToViewport);
-    return () => window.removeEventListener("resize", clampToViewport);
+    return () => {
+      window.removeEventListener("resize", clampToViewport);
+      clearTimers();
+    };
   }, []);
 
   // Natural periodic blinking
@@ -76,9 +94,10 @@ export default function EvergreenRobotBuddy() {
     return () => window.clearTimeout(timeoutId);
   }, []);
 
-  // Zero-re-render cursor tracking feeding lookTargetRef for real 3D head & eyes
+  // Zero-re-render cursor tracking for 3D head & eyes
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
+      if (mood === "flying" || mood === "tapping") return;
       const el = robotRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -94,18 +113,10 @@ export default function EvergreenRobotBuddy() {
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     return () => window.removeEventListener("pointermove", onPointerMove);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      fallTimersRef.current.forEach((id) => window.clearTimeout(id));
-    };
-  }, []);
+  }, [mood]);
 
   const triggerCuteFallAndHelp = () => {
-    fallTimersRef.current.forEach((id) => window.clearTimeout(id));
-    fallTimersRef.current = [];
-
+    clearTimers();
     setMood("falling");
     setShowHelp(false);
 
@@ -118,10 +129,113 @@ export default function EvergreenRobotBuddy() {
       setMood((curr) => (curr === "happy" ? "idle" : curr));
     }, 3400);
 
-    fallTimersRef.current.push(t1, t2);
+    timersRef.current.push(t1, t2);
+  };
+
+  // Ignite jet boosters -> fly smoothly to the matching header link -> auto-tap & navigate!
+  const flyAndClickHeaderLink = (href: string) => {
+    clearTimers();
+    setShowHelp(false);
+    setMood("flying");
+
+    const robotW = window.innerWidth < 640 ? 104 : 126;
+    const robotH = window.innerWidth < 640 ? 112 : 136;
+
+    // Locate the matching visible link inside <header>
+    const headerLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("header a[href]")
+    );
+    const matchingLink = headerLinks.find((a) => {
+      const rect = a.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return false;
+      const path = a.getAttribute("href") || "";
+      return path === href || path.endsWith(href);
+    });
+
+    // Fallback on mobile where desktop nav links are inside hamburger menu
+    const fallbackBtn = document.querySelector<HTMLElement>(
+      'header button[aria-label="Toggle Menu"], header a[href*="contact-us"]'
+    );
+    const targetEl = matchingLink || fallbackBtn;
+
+    let targetCenterX = window.innerWidth * 0.5;
+    let targetCenterY = 38;
+    if (targetEl) {
+      const r = targetEl.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        targetCenterX = r.left + r.width * 0.5;
+        targetCenterY = r.top + r.height * 0.5;
+      }
+    }
+
+    const startX = posRef.current.x;
+    const startY = posRef.current.y;
+
+    // Position robot slightly below & left of the header link so its raised right hand taps it!
+    const destX = Math.max(
+      8,
+      Math.min(window.innerWidth - robotW - 8, targetCenterX - robotW * 0.62)
+    );
+    const destY = Math.max(12, targetCenterY - robotH * 0.18);
+
+    // Smooth curved flight arc control point
+    const ctrlX = (startX + destX) * 0.5;
+    const ctrlY = Math.max(10, Math.min(startY, destY) - 65);
+
+    const dxTotal = destX - startX;
+    flightTiltRef.current = dxTotal >= 0 ? -0.32 : 0.32;
+    lookTargetRef.current = { x: dxTotal >= 0 ? 0.6 : -0.6, y: -0.4 };
+
+    const duration = 760;
+    const startTime = performance.now();
+
+    const stepFlight = (now: number) => {
+      const elapsed = now - startTime;
+      const rawT = Math.min(1, elapsed / duration);
+      // Cubic ease-in-out
+      const t =
+        rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+
+      const inv = 1 - t;
+      const curX = inv * inv * startX + 2 * inv * t * ctrlX + t * t * destX;
+      const curY = inv * inv * startY + 2 * inv * t * ctrlY + t * t * destY;
+
+      setPos({ x: curX, y: curY });
+
+      if (rawT < 1) {
+        flightRafRef.current = window.requestAnimationFrame(stepFlight);
+      } else {
+        // Arrived at the header link -> tap & trigger ripple + navigate!
+        flightTiltRef.current = 0;
+        lookTargetRef.current = { x: 0, y: -0.5 };
+        setMood("tapping");
+        setClickRipple({ x: targetCenterX, y: targetCenterY });
+
+        // Navigate after tap impact
+        const tNav = window.setTimeout(() => {
+          router.push(href);
+        }, 220);
+
+        // Clear ripple and gently settle below navbar with happy expression
+        const tSettle = window.setTimeout(() => {
+          setClickRipple(null);
+          setMood("happy");
+          setPos((p) => ({ x: p.x, y: Math.max(86, p.y + 42) }));
+        }, 560);
+
+        const tIdle = window.setTimeout(() => {
+          setMood("idle");
+        }, 2100);
+
+        timersRef.current.push(tNav, tSettle, tIdle);
+      }
+    };
+
+    flightRafRef.current = window.requestAnimationFrame(stepFlight);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (mood === "flying" || mood === "tapping") return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     dragStateRef.current = {
@@ -177,108 +291,131 @@ export default function EvergreenRobotBuddy() {
   const openBubbleRight =
     typeof window !== "undefined" ? pos.x < window.innerWidth * 0.56 : true;
   const openBubbleDown =
-    typeof window !== "undefined" ? pos.y < window.innerHeight * 0.62 : true;
+    typeof window !== "undefined" ? pos.y < window.innerHeight * 0.55 : true;
 
   return (
-    <div
-      style={{
-        transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
-      }}
-      className="pointer-events-none fixed top-0 left-0 z-45 select-none"
-    >
-      <div className="relative">
-        {/* Draggable & Clickable Real 3D Robot Container */}
+    <>
+      {/* Glowing Click Ripple on the Header Link when Robot Taps it! */}
+      {clickRipple && (
         <div
-          ref={robotRef}
-          role="button"
-          tabIndex={0}
-          aria-label="Evergreen 3D Assistant Robot — drag anywhere or click for help"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              triggerCuteFallAndHelp();
-            }
+          style={{
+            left: clickRipple.x,
+            top: clickRipple.y,
           }}
-          style={{ touchAction: "none" }}
-          className="pointer-events-auto relative h-[112px] w-[104px] cursor-grab active:cursor-grabbing sm:h-[136px] sm:w-[126px]"
+          className="pointer-events-none fixed z-[60] -translate-x-1/2 -translate-y-1/2"
         >
-          {/* Soft ambient ground shadow */}
+          <span className="block h-10 w-10 animate-ping rounded-full border-2 border-[#84D00B] bg-[#84D00B]/30" />
+        </div>
+      )}
+
+      <div
+        style={{
+          transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
+        }}
+        className={`pointer-events-none fixed top-0 left-0 select-none ${
+          mood === "flying" || mood === "tapping" ? "z-[55]" : "z-45"
+        }`}
+      >
+        <div className="relative">
+          {/* Draggable & Clickable Real 3D Robot Container */}
           <div
-            className={`pointer-events-none absolute bottom-2 left-1/2 h-3 w-14 -translate-x-1/2 rounded-full bg-black/30 blur-[5px] transition-all duration-300 ${
-              mood === "dragging" ? "scale-75 opacity-20" : "opacity-55"
-            }`}
-          />
+            ref={robotRef}
+            role="button"
+            tabIndex={0}
+            aria-label="Evergreen 3D Assistant Robot — drag anywhere or click for help"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                triggerCuteFallAndHelp();
+              }
+            }}
+            style={{ touchAction: "none" }}
+            className="pointer-events-auto relative h-[112px] w-[104px] cursor-grab active:cursor-grabbing sm:h-[136px] sm:w-[126px]"
+          >
+            {/* Soft ambient ground shadow OR glowing lime booster aura while flying */}
+            <div
+              className={`pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full transition-all duration-300 ${
+                mood === "flying"
+                  ? "h-8 w-14 bg-[#84D00B]/55 blur-[12px]"
+                  : mood === "dragging"
+                  ? "h-3 w-12 scale-75 bg-black/25 opacity-20 blur-[5px]"
+                  : "h-3 w-14 bg-black/30 opacity-55 blur-[5px]"
+              }`}
+            />
 
-          <EvergreenRobot3D
-            mood={mood}
-            lookTargetRef={lookTargetRef}
-            isBlinking={isBlinking}
-          />
+            <EvergreenRobot3D
+              mood={mood}
+              lookTargetRef={lookTargetRef}
+              flightTiltRef={flightTiltRef}
+              isBlinking={isBlinking}
+            />
 
-          {mood === "falling" && (
-            <span className="pointer-events-none animate-ping absolute top-1 right-2 text-sm">
-              ✨
-            </span>
+            {mood === "falling" && (
+              <span className="pointer-events-none animate-ping absolute top-1 right-2 text-sm">
+                ✨
+              </span>
+            )}
+          </div>
+
+          {/* Cute Speech Bubble ("Main aap ki kya help kar sakta hoon?") */}
+          {showHelp && (
+            <div
+              className={`pointer-events-auto animate-step-enter absolute z-50 w-[270px] rounded-[10px] border border-[#84D00B]/45 bg-[#14191F]/96 p-4 text-white shadow-2xl shadow-black/40 backdrop-blur-md sm:w-[295px] ${
+                openBubbleRight ? "left-[106px] sm:left-[130px]" : "right-[106px] sm:right-[130px]"
+              } ${openBubbleDown ? "top-2" : "bottom-2"}`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#84D00B]/15 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#84D00B] uppercase">
+                    <Rocket className="h-3 w-3" />
+                    <span>Evergreen 3D Buddy</span>
+                  </span>
+                  <p className="font-heading mt-1.5 text-sm font-semibold leading-snug text-white">
+                    Oye! 😅 Main aap ki kya help kar sakta hoon?
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowHelp(false)}
+                  aria-label="Close help bubble"
+                  className="rounded-[4px] p-1 text-white/55 transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              <div className="mt-3 space-y-1.5">
+                {QUICK_HELP_LINKS.map((item) => (
+                  <button
+                    key={item.href}
+                    type="button"
+                    onClick={() => flyAndClickHeaderLink(item.href)}
+                    className="flex w-full items-center justify-between rounded-[6px] border border-white/10 bg-white/[0.04] px-3 py-2 text-left text-xs font-medium text-white/90 transition-colors hover:border-[#84D00B]/60 hover:bg-[#84D00B]/12 hover:text-[#84D00B]"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </button>
+                ))}
+
+                <a
+                  href={FULL_CONTACT_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setShowHelp(false)}
+                  className="mt-2 flex items-center justify-center gap-1.5 rounded-[6px] bg-[#84D00B] px-3 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            </div>
           )}
         </div>
-
-        {/* Cute Speech Bubble ("Main aap ki kya help kar sakta hoon?") */}
-        {showHelp && (
-          <div
-            className={`pointer-events-auto animate-step-enter absolute z-50 w-[265px] rounded-[10px] border border-[#84D00B]/45 bg-[#14191F]/96 p-4 text-white shadow-2xl shadow-black/40 backdrop-blur-md sm:w-[290px] ${
-              openBubbleRight ? "left-[106px] sm:left-[130px]" : "right-[106px] sm:right-[130px]"
-            } ${openBubbleDown ? "top-2" : "bottom-2"}`}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="inline-block rounded-[4px] bg-[#84D00B]/15 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#84D00B] uppercase">
-                  Evergreen 3D Buddy
-                </span>
-                <p className="font-heading mt-1.5 text-sm font-semibold leading-snug text-white">
-                  Oye! 😅 Main aap ki kya help kar sakta hoon?
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowHelp(false)}
-                aria-label="Close help bubble"
-                className="rounded-[4px] p-1 text-white/55 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-
-            <div className="mt-3 space-y-1.5">
-              {QUICK_HELP_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setShowHelp(false)}
-                  className="flex items-center justify-between rounded-[6px] border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-white/90 transition-colors hover:border-[#84D00B]/60 hover:bg-[#84D00B]/12 hover:text-[#84D00B]"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                </Link>
-              ))}
-
-              <a
-                href={FULL_CONTACT_INFO.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setShowHelp(false)}
-                className="mt-2 flex items-center justify-center gap-1.5 rounded-[6px] bg-[#84D00B] px-3 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        )}
       </div>
-    </div>
+    </>
   );
 }

@@ -5,11 +5,12 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-export type RobotMood = "idle" | "dragging" | "falling" | "happy";
+export type RobotMood = "idle" | "dragging" | "falling" | "happy" | "flying" | "tapping";
 
 interface SceneProps {
   mood: RobotMood;
   lookTargetRef: React.MutableRefObject<{ x: number; y: number }>;
+  flightTiltRef: React.MutableRefObject<number>;
   isBlinking: boolean;
 }
 
@@ -31,13 +32,15 @@ function StudioEnv() {
   return null;
 }
 
-function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
+function CuteRobotMesh({ mood, lookTargetRef, flightTiltRef, isBlinking }: SceneProps) {
   const rootRef = useRef<THREE.Group>(null);
   const headRef = useRef<THREE.Group>(null);
   const eyesRef = useRef<THREE.Group>(null);
   const leftArmRef = useRef<THREE.Group>(null);
   const rightArmRef = useRef<THREE.Group>(null);
   const chestCoreRef = useRef<THREE.MeshStandardMaterial>(null);
+  const leftFlameRef = useRef<THREE.Group>(null);
+  const rightFlameRef = useRef<THREE.Group>(null);
 
   const fallClockRef = useRef(0);
   const prevMoodRef = useRef<RobotMood>("idle");
@@ -132,6 +135,26 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
     []
   );
 
+  const flameOuterMat = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: "#84D00B",
+        transparent: true,
+        opacity: 0.82,
+      }),
+    []
+  );
+
+  const flameCoreMat = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: "#f4ffba",
+        transparent: true,
+        opacity: 0.96,
+      }),
+    []
+  );
+
   useEffect(() => {
     return () => {
       hornGeom.dispose();
@@ -142,6 +165,8 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
       limeGlowMat.dispose();
       pupilMat.dispose();
       blushMat.dispose();
+      flameOuterMat.dispose();
+      flameCoreMat.dispose();
     };
   }, [
     hornGeom,
@@ -152,6 +177,8 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
     limeGlowMat,
     pupilMat,
     blushMat,
+    flameOuterMat,
+    flameCoreMat,
   ]);
 
   useFrame((state, delta) => {
@@ -202,6 +229,24 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
       root.rotation.x = rx;
       root.rotation.z = rz;
       root.position.y = py - 0.12;
+    } else if (mood === "flying") {
+      // Lean dynamically into flight direction with booster hover vibration!
+      root.rotation.x = THREE.MathUtils.lerp(root.rotation.x, 0.24, 0.16);
+      root.rotation.z = THREE.MathUtils.lerp(
+        root.rotation.z,
+        flightTiltRef.current,
+        0.18
+      );
+      root.position.y = THREE.MathUtils.lerp(
+        root.position.y,
+        0.1 + Math.sin(t * 28) * 0.02,
+        0.25
+      );
+    } else if (mood === "tapping") {
+      // Lean forward to poke/click the header link!
+      root.rotation.x = THREE.MathUtils.lerp(root.rotation.x, 0.18, 0.25);
+      root.rotation.z = THREE.MathUtils.lerp(root.rotation.z, -0.08, 0.25);
+      root.position.y = THREE.MathUtils.lerp(root.position.y, 0.14, 0.25);
     } else if (mood === "dragging") {
       root.rotation.x = THREE.MathUtils.lerp(root.rotation.x, 0.14, 0.14);
       root.rotation.z = THREE.MathUtils.lerp(
@@ -240,21 +285,51 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
     eyes.scale.y = THREE.MathUtils.lerp(eyes.scale.y, targetScaleY, 0.42);
 
     // 3. Expressive 3D Arms
-    const targetArmZ =
-      mood === "falling"
-        ? 1.35
-        : mood === "happy"
-        ? 0.85 + Math.sin(t * 10) * 0.2
-        : mood === "dragging"
-        ? 0.55
-        : 0.18 + Math.sin(t * 2.2 + 0.5) * 0.06;
+    if (mood === "tapping") {
+      // Right arm reaches high up & forward to tap the navbar link!
+      lArm.rotation.z = THREE.MathUtils.lerp(lArm.rotation.z, -0.25, 0.2);
+      lArm.rotation.x = THREE.MathUtils.lerp(lArm.rotation.x, 0, 0.2);
+      rArm.rotation.z = THREE.MathUtils.lerp(rArm.rotation.z, 2.35, 0.32);
+      rArm.rotation.x = THREE.MathUtils.lerp(rArm.rotation.x, -0.55, 0.32);
+    } else {
+      const targetArmZ =
+        mood === "falling"
+          ? 1.35
+          : mood === "flying"
+          ? -0.28 // swept back like a jetpack superhero!
+          : mood === "happy"
+          ? 0.85 + Math.sin(t * 10) * 0.2
+          : mood === "dragging"
+          ? 0.55
+          : 0.18 + Math.sin(t * 2.2 + 0.5) * 0.06;
 
-    lArm.rotation.z = THREE.MathUtils.lerp(lArm.rotation.z, -targetArmZ, 0.18);
-    rArm.rotation.z = THREE.MathUtils.lerp(rArm.rotation.z, targetArmZ, 0.18);
+      lArm.rotation.z = THREE.MathUtils.lerp(lArm.rotation.z, -targetArmZ, 0.18);
+      rArm.rotation.z = THREE.MathUtils.lerp(rArm.rotation.z, targetArmZ, 0.18);
+      lArm.rotation.x = THREE.MathUtils.lerp(lArm.rotation.x, mood === "flying" ? 0.45 : 0, 0.18);
+      rArm.rotation.x = THREE.MathUtils.lerp(rArm.rotation.x, mood === "flying" ? 0.45 : 0, 0.18);
+    }
 
-    // 4. Chest Core LED Pulse
+    // 4. Jet Booster Flame Flicker (under both feet while flying or tapping)
+    const boostersActive = mood === "flying" || mood === "tapping";
+    const flicker = 0.82 + Math.sin(t * 54) * 0.18 + Math.cos(t * 37) * 0.12;
+    const targetScaleYFlame = boostersActive ? (mood === "flying" ? 1.25 * flicker : 0.65 * flicker) : 0.001;
+    const targetScaleXZFlame = boostersActive ? (mood === "flying" ? 1.05 : 0.72) : 0.001;
+
+    if (leftFlameRef.current && rightFlameRef.current) {
+      leftFlameRef.current.visible = boostersActive;
+      rightFlameRef.current.visible = boostersActive;
+      leftFlameRef.current.scale.set(targetScaleXZFlame, targetScaleYFlame, targetScaleXZFlame);
+      rightFlameRef.current.scale.set(
+        targetScaleXZFlame,
+        targetScaleYFlame * (0.94 + Math.sin(t * 49) * 0.08),
+        targetScaleXZFlame
+      );
+    }
+
+    // 5. Chest Core LED Pulse
     if (chestCoreRef.current) {
-      chestCoreRef.current.emissiveIntensity = 1.6 + Math.sin(t * 3.2) * 0.6;
+      chestCoreRef.current.emissiveIntensity =
+        mood === "flying" ? 3.2 : 1.6 + Math.sin(t * 3.2) * 0.6;
     }
   });
 
@@ -460,7 +535,7 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
         </mesh>
       </group>
 
-      {/* ================= STUBBY 3D LEGS & FEET ================= */}
+      {/* ================= STUBBY 3D LEGS, FEET & JET BOOSTERS ================= */}
       <group position={[-0.2, -0.78, 0]}>
         <mesh material={shellMat}>
           <capsuleGeometry args={[0.135, 0.16, 12, 18]} />
@@ -468,6 +543,15 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
         <mesh material={darkMetalMat} position={[0, -0.16, 0.03]} scale={[1.05, 0.5, 1.2]}>
           <sphereGeometry args={[0.14, 18, 14]} />
         </mesh>
+        {/* Left Foot Booster Flame Cone */}
+        <group ref={leftFlameRef} position={[0, -0.24, 0]} visible={false}>
+          <mesh material={flameOuterMat} position={[0, -0.22, 0]} rotation={[Math.PI, 0, 0]}>
+            <coneGeometry args={[0.11, 0.52, 16]} />
+          </mesh>
+          <mesh material={flameCoreMat} position={[0, -0.15, 0]} rotation={[Math.PI, 0, 0]}>
+            <coneGeometry args={[0.06, 0.34, 14]} />
+          </mesh>
+        </group>
       </group>
 
       <group position={[0.2, -0.78, 0]}>
@@ -477,6 +561,15 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
         <mesh material={darkMetalMat} position={[0, -0.16, 0.03]} scale={[1.05, 0.5, 1.2]}>
           <sphereGeometry args={[0.14, 18, 14]} />
         </mesh>
+        {/* Right Foot Booster Flame Cone */}
+        <group ref={rightFlameRef} position={[0, -0.24, 0]} visible={false}>
+          <mesh material={flameOuterMat} position={[0, -0.22, 0]} rotation={[Math.PI, 0, 0]}>
+            <coneGeometry args={[0.11, 0.52, 16]} />
+          </mesh>
+          <mesh material={flameCoreMat} position={[0, -0.15, 0]} rotation={[Math.PI, 0, 0]}>
+            <coneGeometry args={[0.06, 0.34, 14]} />
+          </mesh>
+        </group>
       </group>
     </group>
   );
@@ -485,12 +578,13 @@ function CuteRobotMesh({ mood, lookTargetRef, isBlinking }: SceneProps) {
 export default function EvergreenRobot3D({
   mood,
   lookTargetRef,
+  flightTiltRef,
   isBlinking,
 }: SceneProps) {
   return (
     <Canvas
       dpr={[1, 1.75]}
-      camera={{ position: [0, 0.12, 3.35], fov: 36 }}
+      camera={{ position: [0, 0.06, 3.55], fov: 37 }}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       style={{ width: "100%", height: "100%", pointerEvents: "none" }}
     >
@@ -501,6 +595,7 @@ export default function EvergreenRobot3D({
       <CuteRobotMesh
         mood={mood}
         lookTargetRef={lookTargetRef}
+        flightTiltRef={flightTiltRef}
         isBlinking={isBlinking}
       />
     </Canvas>
