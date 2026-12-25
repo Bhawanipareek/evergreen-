@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Geist } from "next/font/google";
+import EvergreenRobotBuddy from "@/components/EvergreenRobotBuddy";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -29,7 +30,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${plusJakarta.variable} ${geist.variable}`}>
-      <body className="antialiased bg-[#FDFCFB] text-[#14181B]">{children}</body>
+      <body className="antialiased bg-[#FDFCFB] text-[#14181B]">
+        {children}
+        <EvergreenRobotBuddy />
+      </body>
     </html>
   );
 }

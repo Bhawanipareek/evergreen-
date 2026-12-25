@@ -111,3 +111,39 @@ h4,
 .animate-copy-swap {
   animation: copyFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+@keyframes robotFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.robot-float {
+  animation: robotFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes robotFallBack {
+  0% {
+    transform: perspective(420px) rotateX(0deg) rotateZ(0deg) translateY(0);
+  }
+  28% {
+    transform: perspective(420px) rotateX(-64deg) rotateZ(-16deg) translateY(10px) scale(0.93);
+  }
+  58% {
+    transform: perspective(420px) rotateX(-52deg) rotateZ(-10deg) translateY(8px) scale(0.95);
+  }
+  82% {
+    transform: perspective(420px) rotateX(12deg) rotateZ(5deg) translateY(-4px) scale(1.03);
+  }
+  100% {
+    transform: perspective(420px) rotateX(0deg) rotateZ(0deg) translateY(0) scale(1);
+  }
+}
+
+.robot-fall-back {
+  animation: robotFallBack 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
