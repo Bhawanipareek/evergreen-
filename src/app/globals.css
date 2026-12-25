@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #fdfcfb;
+  --bg-sage: #ecf3e3;
+  --bg-dark: #181c1f;
+  --ink-primary: #14181b;
+  --ink-secondary: #4a5056;
+  --ink-muted: #737a80;
+  --accent-lime: #85d00b;
+  --accent-lime-hover: #76ba08;
+  --accent-lime-text: #5b9300;
+  --mineral-bronze: #6e4f3a;
+  --border-subtle: rgba(20, 24, 27, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+}
+
+body {
+  font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: none !important;
+  }
+}
+
+::selection {
+  background: #85d00b;
+  color: #14181b;
+}
+
+@keyframes stepSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-step-enter {
+  animation: stepSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes plateSlideFromRight {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(68px, 12px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes plateSlideFromLeft {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(-68px, 12px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-plate-next {
+  animation: plateSlideFromRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-plate-prev {
+  animation: plateSlideFromLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes copyFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-copy-swap {
+  animation: copyFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
