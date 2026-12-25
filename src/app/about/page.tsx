@@ -21,12 +21,11 @@ import CustomCursor from "@/components/CustomCursor";
 import {
   FloatingWhatsApp,
   GetInTouchCTA,
-  PageHero,
   Reveal,
   StaggerGrid,
 } from "@/components/MotionPrimitives";
+import AboutSatelliteScroll from "@/components/AboutSatelliteScroll";
 import { ABOUT_DATA } from "@/data/sitePages";
-import { COMPANY_METRICS } from "@/data/evergreen";
 
 const VALUE_ICONS = [Award, Leaf, HeartHandshake];
 
@@ -37,28 +36,7 @@ export default function AboutPage() {
       <Navbar />
 
       <main>
-        <PageHero
-          eyebrow={ABOUT_DATA.eyebrow}
-          title={
-            <>
-              {ABOUT_DATA.headline} —{" "}
-              <span className="text-[#84D00B]">Since 1992.</span>
-            </>
-          }
-          subtitle={ABOUT_DATA.subheadline}
-          bgImage="/images/bento_kiln.jpg"
-        >
-          <div className="grid grid-cols-2 gap-4 border-t border-white/12 pt-8 sm:grid-cols-4">
-            {COMPANY_METRICS.map((m) => (
-              <div key={m.value}>
-                <span className="font-heading block text-2xl font-semibold text-[#84D00B] sm:text-3xl">
-                  {m.value}
-                </span>
-                <span className="mt-1 block text-xs text-white/70">{m.label}</span>
-              </div>
-            ))}
-          </div>
-        </PageHero>
+        <AboutSatelliteScroll />
 
         {/* Story Section */}
         <section className="bg-[#FDFCFB] py-16 sm:py-24">
