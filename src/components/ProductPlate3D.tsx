@@ -6,6 +6,7 @@ import { ContactShadows, OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { ProductItem } from "@/data/evergreen";
+import { assetPath } from "@/lib/assetPath";
 
 function OfflineStudioEnvironment() {
   const { gl, scene } = useThree();
@@ -135,7 +136,7 @@ function SamplePlateModel({
   const transitionRef = useRef(0);
   const prevIdRef = useRef(product.id);
 
-  const gltf = useGLTF("/models/sample-plate.glb") as unknown as {
+  const gltf = useGLTF(assetPath("/models/sample-plate.glb")) as unknown as {
     nodes: Record<string, THREE.Mesh>;
   };
 
@@ -290,7 +291,7 @@ function SamplePlateModel({
   );
 }
 
-useGLTF.preload("/models/sample-plate.glb");
+useGLTF.preload(assetPath("/models/sample-plate.glb"));
 
 export function SidePlatePreview({
   product,
@@ -369,7 +370,7 @@ export default function ProductPlate3D({
     return (
       <div className="relative flex h-[280px] w-full items-center justify-center overflow-hidden bg-transparent sm:h-[340px]">
         <img
-          src="/frames/bento_powder_dish.jpg"
+          src={assetPath("/frames/bento_powder_dish.jpg")}
           alt={product.name}
           className="h-full w-full object-contain"
         />

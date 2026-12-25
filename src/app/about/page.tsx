@@ -1,5 +1,7 @@
 "use client";
 
+import { assetPath } from "@/lib/assetPath";
+
 import Link from "next/link";
 import {
   ArrowRight,
@@ -96,21 +98,21 @@ export default function AboutPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2 overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
                     <img
-                      src="/images/bento_kiln.jpg"
+                      src={assetPath("/images/bento_kiln.jpg")}
                       alt="Evergreen 50MT Rotary Kiln"
                       className="h-56 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-64"
                     />
                   </div>
                   <div className="overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
                     <img
-                      src="/frames/bento_mine_aerial.jpg"
+                      src={assetPath("/frames/bento_mine_aerial.jpg")}
                       alt="Manganese Mine Extraction"
                       className="h-40 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-44"
                     />
                   </div>
                   <div className="overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
                     <img
-                      src="/frames/bento_powder_dish.jpg"
+                      src={assetPath("/frames/bento_powder_dish.jpg")}
                       alt="Refined Manganese Powder"
                       className="h-40 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-44"
                     />

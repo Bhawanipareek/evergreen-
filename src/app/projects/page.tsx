@@ -1,5 +1,7 @@
 "use client";
 
+import { assetPath } from "@/lib/assetPath";
+
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -33,33 +35,33 @@ const CATEGORIES = [
 
 const GALLERY_SHOTS = [
   {
-    src: "/frames/bento_mine_aerial.jpg",
+    src: assetPath("/frames/bento_mine_aerial.jpg"),
     label: "Open-Cast Manganese Mine Benches",
     stage: "Extraction · Central India Belt",
   },
   {
-    src: "/frames/bento_fleet_loading.jpg",
+    src: assetPath("/frames/bento_fleet_loading.jpg"),
     label: "Pit Excavator & Haul Tipper Loading",
     stage: "Heavy Fleet Operations",
   },
   {
-    src: "/frames/bento_hero_ore.jpg",
+    src: assetPath("/frames/bento_hero_ore.jpg"),
     label: "Selected High-Purity Pyrolusite Ore",
     stage: "Incoming Assay & Grading",
   },
   {
-    src: "/frames/bento_crushing_milling.jpg",
+    src: assetPath("/frames/bento_crushing_milling.jpg"),
     label: "Controlled Crushing & Micronized Milling",
     stage: "Unit I & II Processing",
   },
   {
-    src: "/frames/bento_powder_dish.jpg",
+    src: assetPath("/frames/bento_powder_dish.jpg"),
     label: "Finished Micronized Manganese Powder Dish",
     stage: "Batch COA Inspection",
   },
   {
-    src: "/images/bento_kiln.jpg",
-    fallback: "/frames/bento_mine_aerial.jpg",
+    src: assetPath("/images/bento_kiln.jpg"),
+    fallback: assetPath("/frames/bento_mine_aerial.jpg"),
     label: "50MT Rotary Kiln Reduction Facility",
     stage: "Parseoni & Butibori Works",
   },
@@ -87,7 +89,7 @@ export default function ProjectsPage() {
         ========================================================= */}
         <section className="relative overflow-hidden bg-[#181B1F] pt-32 pb-20 text-white sm:pt-40 sm:pb-24">
           <img
-            src="/frames/bento_mine_aerial.jpg"
+            src={assetPath("/frames/bento_mine_aerial.jpg")}
             alt="Evergreen Minerals Nagpur Operations"
             className="absolute inset-0 h-full w-full object-cover opacity-28"
           />

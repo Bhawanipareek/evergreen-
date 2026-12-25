@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/assetPath";
+
 export interface LeadershipMember {
   name: string;
   role: string;
@@ -162,8 +164,8 @@ export const PRODUCT_PAGES: ProductDetailPage[] = [
     packaging: "25 kg bags or customizable bulk packaging",
     purityRange: "55% – 84% MnO₂",
     appearance: "Distinctive deep charcoal / dark brown mineral powder",
-    plateImage: "/frames/plates/plate_black.webp",
-    heroImage: "/images/app_battery.jpg",
+    plateImage: assetPath("/frames/plates/plate_black.webp"),
+    heroImage: assetPath("/images/app_battery.jpg"),
     applications: [
       "Dry-Cell & Specialty Battery Cathodes",
       "Glass Decolorizing & Ceramic Glazes",
@@ -209,8 +211,8 @@ export const PRODUCT_PAGES: ProductDetailPage[] = [
     packaging: "25 kg bags or customizable bulk packaging",
     purityRange: "0.5 – 5.0 mm Controlled Mesh",
     appearance: "Dense steel-grey & charcoal crushed mineral granules",
-    plateImage: "/frames/plates/plate_slate.webp",
-    heroImage: "/images/blog_water.jpg",
+    plateImage: assetPath("/frames/plates/plate_slate.webp"),
+    heroImage: assetPath("/images/blog_water.jpg"),
     applications: [
       "Municipal & Industrial Water Treatment Plants",
       "Dissolved Iron & Manganese Removal",
@@ -256,8 +258,8 @@ export const PRODUCT_PAGES: ProductDetailPage[] = [
     packaging: "20 kg / 25 kg bags or customizable bulk packaging",
     purityRange: "30% – 60% Mn",
     appearance: "Characteristic dark roasted umber-brown powder",
-    plateImage: "/frames/plates/plate_umber.webp",
-    heroImage: "/images/bento_kiln.jpg",
+    plateImage: assetPath("/frames/plates/plate_umber.webp"),
+    heroImage: assetPath("/images/bento_kiln.jpg"),
     applications: [
       "FAMI-QS Certified Poultry & Livestock Feed Premixes",
       "Micronutrient & Soil Fertilizer Blends",
@@ -303,8 +305,8 @@ export const PRODUCT_PAGES: ProductDetailPage[] = [
     packaging: "10 kg / 25 kg bags or customizable bulk packaging",
     purityRange: "30% – 32% Mn (Monohydrate)",
     appearance: "Pale rose-pink free-flowing crystalline powder",
-    plateImage: "/frames/plates/plate_rose.webp",
-    heroImage: "/images/app_health.jpg",
+    plateImage: assetPath("/frames/plates/plate_rose.webp"),
+    heroImage: assetPath("/images/app_health.jpg"),
     applications: [
       "Crop Chlorophyll & Micronutrient Fertilizers",
       "Foliar Sprays & Fertigation Systems",
@@ -350,8 +352,8 @@ export const PRODUCT_PAGES: ProductDetailPage[] = [
     packaging: "HDPE carboys, IBC totes, or customizable bulk tanker packaging",
     purityRange: "Filtered High-Solubility Liquid Concentrate",
     appearance: "Clear pale-rose aqueous mineral solution",
-    plateImage: "/frames/plates/plate_white.webp",
-    heroImage: "/images/blog_sourcing.jpg",
+    plateImage: assetPath("/frames/plates/plate_white.webp"),
+    heroImage: assetPath("/images/blog_sourcing.jpg"),
     applications: [
       "Liquid Micronutrient Fertilizers & Fertigation",
       "Automated Feed Mill Liquid Dosing",
@@ -451,7 +453,7 @@ export const GALLERY_MEDIA: GalleryItem[] = [
     title: "50MT Rotary Kiln Reduction Facility",
     category: "Plant & Machinery",
     stage: "Unit I · Parseoni Works",
-    image: "/images/bento_kiln.jpg",
+    image: assetPath("/images/bento_kiln.jpg"),
     description:
       "Central India's largest 50MT rotary kiln engineered for uniform high-temperature reduction roasting of manganese ore into bioavailable MnO.",
   },
@@ -460,7 +462,7 @@ export const GALLERY_MEDIA: GalleryItem[] = [
     title: "Open-Cast Manganese Mine Operations",
     category: "Mining & Ore",
     stage: "Central India Mineral Belt",
-    image: "/frames/bento_mine_aerial.jpg",
+    image: assetPath("/frames/bento_mine_aerial.jpg"),
     description:
       "Aerial view of terraced open-cast manganese extraction benches supplying high-grade pyrolusite feedstock.",
   },
@@ -469,7 +471,7 @@ export const GALLERY_MEDIA: GalleryItem[] = [
     title: "Heavy Excavator & Haulage Fleet",
     category: "Mining & Ore",
     stage: "Empire Group Logistics",
-    image: "/frames/bento_fleet_loading.jpg",
+    image: assetPath("/frames/bento_fleet_loading.jpg"),
     description:
       "Integrated pit excavation and haul tipper loading backed by Empire Group's 30+ year cargo moving heritage.",
   },
@@ -478,7 +480,7 @@ export const GALLERY_MEDIA: GalleryItem[] = [
     title: "Controlled Crushing & Micronized Milling",
     category: "Plant & Machinery",
     stage: "Unit II · Butibori Corridor",
-    image: "/frames/bento_crushing_milling.jpg",
+    image: assetPath("/frames/bento_crushing_milling.jpg"),
     description:
       "Closed-circuit grinding and multi-deck screening lines delivering precise mesh fractions for industrial buyers.",
   },
@@ -487,7 +489,7 @@ export const GALLERY_MEDIA: GalleryItem[] = [
     title: "Selected High-Purity Pyrolusite Ore",
     category: "Mining & Ore",
     stage: "Incoming Assay & Grading",
-    image: "/frames/bento_hero_ore.jpg",
+    image: assetPath("/frames/bento_hero_ore.jpg"),
     description:
       "Carefully graded raw manganese ore stockpiles inspected for assay consistency prior to kiln or milling intake.",
   },
@@ -496,7 +498,7 @@ export const GALLERY_MEDIA: GalleryItem[] = [
     title: "Finished Micronized Manganese Powder",
     category: "Products & Lab",
     stage: "Batch COA Inspection",
-    image: "/frames/bento_powder_dish.jpg",
+    image: assetPath("/frames/bento_powder_dish.jpg"),
     description:
       "Laboratory sample dish showing uniform particle texture and deep mineral coloration after fine milling.",
   },
@@ -505,7 +507,7 @@ export const GALLERY_MEDIA: GalleryItem[] = [
     title: "Water Filtration & Catalytic Media Testing",
     category: "Products & Lab",
     stage: "Application Engineering",
-    image: "/images/blog_water.jpg",
+    image: assetPath("/images/blog_water.jpg"),
     description:
       "Catalytic MnO₂ granules engineered for municipal and industrial potable water filtration vessels.",
   },
@@ -514,7 +516,7 @@ export const GALLERY_MEDIA: GalleryItem[] = [
     title: "Pit Descent & Mineral Processing Corridor",
     category: "Leadership & Works",
     stage: "Nagpur Manufacturing Hub",
-    image: "/frames/bento_pit_descent.jpg",
+    image: assetPath("/frames/bento_pit_descent.jpg"),
     description:
       "Three state-of-the-art manufacturing units operating across Parseoni and Butibori with 2,200 MT/month capacity.",
   },
@@ -527,7 +529,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Company Legacy",
     tags: ["30 Years", "Empire Group", "Manganese Leadership"],
     readTime: "4 min read",
-    image: "/images/bento_kiln.jpg",
+    image: assetPath("/images/bento_kiln.jpg"),
     excerpt:
       "Celebrating three decades of excellence since 1992—from humble beginnings in cargo transport to becoming a leading force in manganese manufacturing and sustainability.",
     sections: [
@@ -561,7 +563,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Sustainability & CSR",
     tags: ["Community", "Sustainability", "Social Responsibility"],
     readTime: "4 min read",
-    image: "/frames/bento_mine_aerial.jpg",
+    image: assetPath("/frames/bento_mine_aerial.jpg"),
     excerpt:
       "Beyond manufacturing high-quality manganese products, discover how Evergreen Manganese invests in education, healthcare, and local community well-being.",
     sections: [
@@ -595,7 +597,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Energy & Batteries",
     tags: ["Battery Technology", "MnO₂", "Energy Storage"],
     readTime: "4 min read",
-    image: "/images/app_battery.jpg",
+    image: assetPath("/images/app_battery.jpg"),
     excerpt:
       "At the heart of the evolving battery technology landscape lies Manganese Di-oxide—delivering high energy density, thermal stability, and sustainable energy storage.",
     sections: [
@@ -629,7 +631,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Water Treatment",
     tags: ["Water Filtration", "MnO₂ Granules", "Potable Water"],
     readTime: "4 min read",
-    image: "/images/blog_water.jpg",
+    image: assetPath("/images/blog_water.jpg"),
     excerpt:
       "How catalytic Manganese Dioxide granules and compounds remove dissolved iron, manganese, and contaminants to deliver clean, safe drinking water worldwide.",
     sections: [
@@ -663,7 +665,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Agriculture & Nutrition",
     tags: ["Agriculture", "MnSO₄", "Crop Yield"],
     readTime: "4 min read",
-    image: "/images/app_health.jpg",
+    image: assetPath("/images/app_health.jpg"),
     excerpt:
       "Unraveling the critical role of agricultural-grade Manganese Sulfate in activating plant enzymes, boosting photosynthesis, and restoring soil fertility.",
     sections: [
@@ -697,7 +699,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Industrial Innovation",
     tags: ["Sustainable Tech", "MnO₂", "MnO"],
     readTime: "4 min read",
-    image: "/images/app_glass.jpg",
+    image: assetPath("/images/app_glass.jpg"),
     excerpt:
       "How manganese compounds power next-generation batteries, fortify steel production, and drive cleaner industrial technologies worldwide.",
     sections: [

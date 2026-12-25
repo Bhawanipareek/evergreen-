@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import { FULL_CONTACT_INFO } from "@/data/sitePages";
+import { assetPath } from "@/lib/assetPath";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -178,7 +179,7 @@ export function PageHero({
       className="relative overflow-hidden bg-[#181B1F] pt-28 pb-16 text-white sm:pt-36 sm:pb-24"
     >
       <img
-        src={bgImage}
+        src={assetPath(bgImage)}
         alt=""
         aria-hidden="true"
         className="hero-bg-img absolute inset-0 h-full w-full object-cover opacity-26"

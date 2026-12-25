@@ -12,6 +12,7 @@ import {
   TOTAL_SCROLL_FRAMES,
 } from "@/data/frameMeta";
 import { scrollToAnimationProducts } from "@/components/Navbar";
+import { assetPath } from "@/lib/assetPath";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +29,7 @@ const DISH_CROP_TOP = 265;
 const DISH_CROP_W = 1280;
 const DISH_CROP_H = 620;
 
-const frameSrc = (i: number) => `/frames/frame_${String(i).padStart(4, "0")}.webp`;
+const frameSrc = (i: number) => assetPath(`/frames/frame_${String(i).padStart(4, "0")}.webp`);
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
   const t = Math.max(0, Math.min(1, (x - edge0) / Math.max(0.0001, edge1 - edge0)));
@@ -116,7 +117,7 @@ const SHOWCASE_ITEMS: readonly CarouselShowcaseItem[] = [
     subtitle:
       "Industrial manganese-based materials supplied for customer-specific requirements.",
     enquiryName: "Manganese Product Range",
-    plateSrc: "/frames/plates/plate_slate.webp?v=orig",
+    plateSrc: assetPath("/frames/plates/plate_slate.webp?v=orig"),
   },
   {
     id: "crystalline-grade",
@@ -124,7 +125,7 @@ const SHOWCASE_ITEMS: readonly CarouselShowcaseItem[] = [
     subtitle:
       "Refined water-soluble manganese formulations tailored for specialty chemical & agricultural applications.",
     enquiryName: "Manganese Sulphate (MnSO₄) Grade",
-    plateSrc: "/frames/plates/plate_white.webp?v=orig",
+    plateSrc: assetPath("/frames/plates/plate_white.webp?v=orig"),
   },
   {
     id: "roasted-oxide",
@@ -132,7 +133,7 @@ const SHOWCASE_ITEMS: readonly CarouselShowcaseItem[] = [
     subtitle:
       "Rotary-kiln processed mineral powders manufactured to controlled mesh and assay tolerances.",
     enquiryName: "Manganese Oxide (MnO) Powder",
-    plateSrc: "/frames/plates/plate_umber.webp?v=orig",
+    plateSrc: assetPath("/frames/plates/plate_umber.webp?v=orig"),
   },
   {
     id: "monohydrate-grade",
@@ -140,7 +141,7 @@ const SHOWCASE_ITEMS: readonly CarouselShowcaseItem[] = [
     subtitle:
       "Contamination-controlled crystalline powders supplied for feed, foliar, and industrial formulations.",
     enquiryName: "Manganese Sulphate Monohydrate",
-    plateSrc: "/frames/plates/plate_rose.webp?v=orig",
+    plateSrc: assetPath("/frames/plates/plate_rose.webp?v=orig"),
   },
   {
     id: "high-assay-dioxide",
@@ -148,7 +149,7 @@ const SHOWCASE_ITEMS: readonly CarouselShowcaseItem[] = [
     subtitle:
       "Deep-milled manganese dioxide materials graded for battery, ceramic, and filtration performance.",
     enquiryName: "Manganese Di-oxide (MnO₂) Powder",
-    plateSrc: "/frames/plates/plate_black.webp?v=orig",
+    plateSrc: assetPath("/frames/plates/plate_black.webp?v=orig"),
   },
 ];
 
@@ -755,7 +756,7 @@ export default function HeroScrollCanvas({
         {/* Instant 1080p First-Frame Poster while Frame 0 decodes */}
         {!initialReady && !reducedMotion && (
           <img
-            src="/frames/poster_hero_mine.jpg"
+            src={assetPath("/frames/poster_hero_mine.jpg")}
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
@@ -766,7 +767,7 @@ export default function HeroScrollCanvas({
         <div ref={canvasWrapRef} className="h-full w-full will-change-[opacity]">
           {reducedMotion ? (
             <img
-              src="/frames/poster_hero_mine.jpg"
+              src={assetPath("/frames/poster_hero_mine.jpg")}
               alt="Open-cast manganese mine"
               className="h-full w-full object-cover"
             />
