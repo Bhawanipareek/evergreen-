@@ -87,6 +87,7 @@ export default function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  prefetch={true}
                   onClick={handleNavClick}
                   className={`whitespace-nowrap text-[13px] font-medium transition-colors ${
                     isActive
@@ -104,6 +105,7 @@ export default function Navbar() {
           <div className="flex shrink-0 items-center gap-2.5">
             <Link
               href="/contact-us"
+              prefetch={true}
               className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#6AB806] px-5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#5DA304]"
             >
               Contact Us

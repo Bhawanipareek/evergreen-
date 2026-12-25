@@ -20,15 +20,28 @@ const QUICK_HELP_LINKS = [
   { label: "Request Bulk Quote", href: "/contact-us" },
 ];
 
+const PREFETCH_ROUTES = [
+  "/",
+  "/products",
+  "/about",
+  "/projects",
+  "/gallery",
+  "/certificates",
+  "/blogs",
+  "/contact-us",
+];
+
 export default function EvergreenRobotBuddy() {
   const router = useRouter();
 
-  // Default top-left position (below navbar so it never blocks the brand logo)
-  const [pos, setPos] = useState({ x: 14, y: 86 });
+  // Default top-left position safely below the floating navbar
+  const [pos, setPos] = useState({ x: 14, y: 96 });
   const [mood, setMood] = useState<RobotMood>("idle");
   const [showHelp, setShowHelp] = useState(false);
   const [isBlinking, setIsBlinking] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [webglReady, setWebglReady] = useState(false);
+  const [canvasKey, setCanvasKey] = useState(0);
   const [clickRipple, setClickRipple] = useState<{ x: number; y: number } | null>(null);
 
   const robotRef = useRef<HTMLDivElement | null>(null);
@@ -45,7 +58,7 @@ export default function EvergreenRobotBuddy() {
     startX: 0,
     startY: 0,
     origX: 14,
-    origY: 86,
+    origY: 96,
     moved: false,
   });
 
@@ -62,20 +75,33 @@ export default function EvergreenRobotBuddy() {
 
   useEffect(() => {
     setMounted(true);
+
+    // Pre-warm all main routes in the background so every click navigates INSTANTLY!
+    const warmTimer = window.setTimeout(() => {
+      PREFETCH_ROUTES.forEach((route) => {
+        try {
+          router.prefetch(route);
+        } catch {
+          // ignore
+        }
+      });
+    }, 350);
+
     const clampToViewport = () => {
       const size = window.innerWidth < 640 ? 104 : 126;
       setPos((p) => ({
         x: Math.max(4, Math.min(window.innerWidth - size - 4, p.x)),
-        y: Math.max(72, Math.min(window.innerHeight - size - 10, p.y)),
+        y: Math.max(88, Math.min(window.innerHeight - size - 10, p.y)),
       }));
     };
     clampToViewport();
     window.addEventListener("resize", clampToViewport);
     return () => {
+      window.clearTimeout(warmTimer);
       window.removeEventListener("resize", clampToViewport);
       clearTimers();
     };
-  }, []);
+  }, [router]);
 
   // Natural periodic blinking
   useEffect(() => {
@@ -123,7 +149,7 @@ export default function EvergreenRobotBuddy() {
     const t1 = window.setTimeout(() => {
       setMood("happy");
       setShowHelp(true);
-    }, 650);
+    }, 640);
 
     const t2 = window.setTimeout(() => {
       setMood((curr) => (curr === "happy" ? "idle" : curr));
@@ -132,16 +158,21 @@ export default function EvergreenRobotBuddy() {
     timersRef.current.push(t1, t2);
   };
 
-  // Ignite jet boosters -> fly smoothly to the matching header link -> auto-tap & navigate!
+  // Ignite jet boosters -> fly smoothly BELOW & LEFT of the header link -> reach RIGHT HAND UP to tap & navigate!
   const flyAndClickHeaderLink = (href: string) => {
     clearTimers();
     setShowHelp(false);
     setMood("flying");
 
-    const robotW = window.innerWidth < 640 ? 104 : 126;
-    const robotH = window.innerWidth < 640 ? 112 : 136;
+    // Prefetch immediately at takeoff so navigation is instantaneous on tap!
+    try {
+      router.prefetch(href);
+    } catch {
+      // ignore
+    }
 
-    // Locate the matching visible link inside <header>
+    const robotW = window.innerWidth < 640 ? 104 : 126;
+
     const headerLinks = Array.from(
       document.querySelectorAll<HTMLAnchorElement>("header a[href]")
     );
@@ -152,14 +183,13 @@ export default function EvergreenRobotBuddy() {
       return path === href || path.endsWith(href);
     });
 
-    // Fallback on mobile where desktop nav links are inside hamburger menu
     const fallbackBtn = document.querySelector<HTMLElement>(
       'header button[aria-label="Toggle Menu"], header a[href*="contact-us"]'
     );
     const targetEl = matchingLink || fallbackBtn;
 
     let targetCenterX = window.innerWidth * 0.5;
-    let targetCenterY = 38;
+    let targetCenterY = 40;
     if (targetEl) {
       const r = targetEl.getBoundingClientRect();
       if (r.width > 0 && r.height > 0) {
@@ -171,28 +201,27 @@ export default function EvergreenRobotBuddy() {
     const startX = posRef.current.x;
     const startY = posRef.current.y;
 
-    // Position robot slightly below & left of the header link so its raised right hand taps it!
+    // Stop BELOW & slightly LEFT of the header link so robot's face stays below
+    // and its raised RIGHT HAND reaches straight up onto the header link!
     const destX = Math.max(
-      8,
-      Math.min(window.innerWidth - robotW - 8, targetCenterX - robotW * 0.62)
+      4,
+      Math.min(window.innerWidth - robotW - 4, targetCenterX - robotW * 0.78)
     );
-    const destY = Math.max(12, targetCenterY - robotH * 0.18);
+    const destY = Math.max(46, targetCenterY + 12);
 
-    // Smooth curved flight arc control point
     const ctrlX = (startX + destX) * 0.5;
-    const ctrlY = Math.max(10, Math.min(startY, destY) - 65);
+    const ctrlY = Math.max(52, Math.min(startY, destY) - 48);
 
     const dxTotal = destX - startX;
     flightTiltRef.current = dxTotal >= 0 ? -0.32 : 0.32;
     lookTargetRef.current = { x: dxTotal >= 0 ? 0.6 : -0.6, y: -0.4 };
 
-    const duration = 760;
+    const duration = 680;
     const startTime = performance.now();
 
     const stepFlight = (now: number) => {
       const elapsed = now - startTime;
       const rawT = Math.min(1, elapsed / duration);
-      // Cubic ease-in-out
       const t =
         rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
 
@@ -205,29 +234,28 @@ export default function EvergreenRobotBuddy() {
       if (rawT < 1) {
         flightRafRef.current = window.requestAnimationFrame(stepFlight);
       } else {
-        // Arrived at the header link -> tap & trigger ripple + navigate!
+        // Arrived below link -> reach right hand up to tap the header link!
         flightTiltRef.current = 0;
-        lookTargetRef.current = { x: 0, y: -0.5 };
         setMood("tapping");
-        setClickRipple({ x: targetCenterX, y: targetCenterY });
 
-        // Navigate after tap impact
-        const tNav = window.setTimeout(() => {
+        // Trigger glowing click-ripple right as hand pokes the header link
+        const tRipple = window.setTimeout(() => {
+          setClickRipple({ x: targetCenterX, y: targetCenterY });
           router.push(href);
-        }, 220);
+        }, 180);
 
-        // Clear ripple and gently settle below navbar with happy expression
+        // Settle cleanly below navbar with happy smile
         const tSettle = window.setTimeout(() => {
           setClickRipple(null);
           setMood("happy");
-          setPos((p) => ({ x: p.x, y: Math.max(86, p.y + 42) }));
+          setPos((p) => ({ x: p.x, y: Math.max(96, p.y + 34) }));
         }, 560);
 
         const tIdle = window.setTimeout(() => {
           setMood("idle");
-        }, 2100);
+        }, 1900);
 
-        timersRef.current.push(tNav, tSettle, tIdle);
+        timersRef.current.push(tRipple, tSettle, tIdle);
       }
     };
 
@@ -264,7 +292,7 @@ export default function EvergreenRobotBuddy() {
     if (d.moved) {
       const size = window.innerWidth < 640 ? 104 : 126;
       const nextX = Math.max(4, Math.min(window.innerWidth - size - 4, d.origX + dx));
-      const nextY = Math.max(72, Math.min(window.innerHeight - size - 10, d.origY + dy));
+      const nextY = Math.max(88, Math.min(window.innerHeight - size - 10, d.origY + dy));
       setPos({ x: nextX, y: nextY });
     }
   };
@@ -276,7 +304,7 @@ export default function EvergreenRobotBuddy() {
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
-      // ignore if capture already released
+      // ignore
     }
 
     if (d.moved) {
@@ -295,16 +323,16 @@ export default function EvergreenRobotBuddy() {
 
   return (
     <>
-      {/* Glowing Click Ripple on the Header Link when Robot Taps it! */}
+      {/* Glowing Click Ripple right on the Header Link when Robot's Hand Taps it! */}
       {clickRipple && (
         <div
           style={{
             left: clickRipple.x,
             top: clickRipple.y,
           }}
-          className="pointer-events-none fixed z-[60] -translate-x-1/2 -translate-y-1/2"
+          className="pointer-events-none fixed z-[65] -translate-x-1/2 -translate-y-1/2"
         >
-          <span className="block h-10 w-10 animate-ping rounded-full border-2 border-[#84D00B] bg-[#84D00B]/30" />
+          <span className="block h-9 w-9 animate-ping rounded-full border-2 border-[#84D00B] bg-[#84D00B]/35" />
         </div>
       )}
 
@@ -313,7 +341,7 @@ export default function EvergreenRobotBuddy() {
           transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
         }}
         className={`pointer-events-none fixed top-0 left-0 select-none ${
-          mood === "flying" || mood === "tapping" ? "z-[55]" : "z-45"
+          mood === "flying" || mood === "tapping" ? "z-[55]" : "z-40"
         }`}
       >
         <div className="relative">
@@ -347,11 +375,29 @@ export default function EvergreenRobotBuddy() {
               }`}
             />
 
+            {/* Instant crisp fallback badge so robot is NEVER invisible while WebGL initializes */}
+            {!webglReady && (
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div className="flex h-16 w-16 animate-pulse flex-col items-center justify-center rounded-full border-2 border-[#84D00B]/60 bg-[#14191F]/90 shadow-lg">
+                  <div className="flex gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#84D00B]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#84D00B]" />
+                  </div>
+                </div>
+              </div>
+            )}
+
             <EvergreenRobot3D
+              key={canvasKey}
               mood={mood}
               lookTargetRef={lookTargetRef}
               flightTiltRef={flightTiltRef}
               isBlinking={isBlinking}
+              onReady={() => setWebglReady(true)}
+              onContextLost={() => {
+                setWebglReady(false);
+                window.setTimeout(() => setCanvasKey((k) => k + 1), 250);
+              }}
             />
 
             {mood === "falling" && (
