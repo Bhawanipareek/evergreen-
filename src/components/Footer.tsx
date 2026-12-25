@@ -5,15 +5,23 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { CERTIFICATIONS, CONTACT_INFO } from "@/data/evergreen";
 import { PRODUCT_PAGES } from "@/data/sitePages";
 
-export default function Footer() {
+export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
   return (
     <>
-      {/* Sage-Green Band + Dark "Call Us" Box exact match to bottom of Figma PDF */}
-      <section className="bg-[#EAF2E0] px-6 py-10 sm:px-10 sm:py-12">
+      {/* Sage-Green (or Night-Mode Dark) Band + Dark "Call Us" Box */}
+      <section
+        className={`${
+          darkBand ? "bg-[#0B0E11]" : "bg-[#EAF2E0]"
+        } px-6 py-10 sm:px-10 sm:py-12`}
+      >
         <div className="mx-auto max-w-[1220px]">
           <a
             href="tel:+919373162747"
-            className="group flex flex-col items-center justify-center rounded-[4px] bg-[#1C2024] px-6 py-10 text-center text-white transition-colors hover:bg-[#23282D] sm:py-12"
+            className={`group flex flex-col items-center justify-center rounded-[4px] px-6 py-10 text-center text-white transition-colors sm:py-12 ${
+              darkBand
+                ? "border border-white/10 bg-[#14191F] hover:border-[#84D00B]/40 hover:bg-[#192028]"
+                : "bg-[#1C2024] hover:bg-[#23282D]"
+            }`}
           >
             <span className="font-heading text-2xl font-medium tracking-tight sm:text-[28px]">
               Call Us

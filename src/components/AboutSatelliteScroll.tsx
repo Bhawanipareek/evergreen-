@@ -28,6 +28,7 @@ export default function AboutSatelliteScroll() {
 
   const [activated, setActivated] = useState(false);
   const [firstFrameReady, setFirstFrameReady] = useState(false);
+  const duskVeilRef = useRef<HTMLDivElement | null>(null);
 
   // Lazy-activate frame loading only when user scrolls within 900px of this section
   useEffect(() => {
@@ -190,6 +191,14 @@ export default function AboutSatelliteScroll() {
         }
       }
 
+      // Smooth day-to-night dusk veil as scroll approaches the dark sections below
+      if (duskVeilRef.current) {
+        const p = smoothProgressRef.current;
+        const nightPhase = Math.max(0, Math.min(1, (p - 0.52) / 0.48));
+        const eased = nightPhase * nightPhase * (3 - 2 * nightPhase);
+        duskVeilRef.current.style.opacity = String(eased * 0.72);
+      }
+
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -222,9 +231,16 @@ export default function AboutSatelliteScroll() {
 
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-        {/* Subtle edge blends so it merges seamlessly into surrounding page sections */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FDFCFB] via-[#FDFCFB]/35 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#EAF2E0] via-[#EAF2E0]/35 to-transparent" />
+        {/* Dynamic Day -> Dusk -> Midnight atmospheric veil (driven smoothly by scroll) */}
+        <div
+          ref={duskVeilRef}
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0E11]/75 via-[#090D12]/80 to-[#0B0E11]"
+        />
+
+        {/* Seamless Day top blend (#FDFCFB) -> Midnight bottom blend (#0B0E11) */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#FDFCFB] via-[#FDFCFB]/45 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B0E11] via-[#0B0E11]/75 to-transparent" />
       </div>
     </section>
   );

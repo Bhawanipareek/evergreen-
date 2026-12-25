@@ -231,6 +231,7 @@ interface GetInTouchCTAProps {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  dark?: boolean;
 }
 
 export function GetInTouchCTA({
@@ -240,12 +241,19 @@ export function GetInTouchCTA({
   primaryHref = "/contact-us",
   secondaryLabel = "View Products",
   secondaryHref = "/products",
+  dark = false,
 }: GetInTouchCTAProps) {
   return (
-    <section className="bg-[#EAF2E0] py-16 sm:py-20">
+    <section className={dark ? "bg-[#0B0E11] py-16 sm:py-20" : "bg-[#EAF2E0] py-16 sm:py-20"}>
       <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[6px] bg-[#181B1F] px-6 py-12 text-white sm:px-12 sm:py-16">
+          <div
+            className={`relative overflow-hidden rounded-[6px] px-6 py-12 text-white sm:px-12 sm:py-16 ${
+              dark
+                ? "border border-white/10 bg-gradient-to-br from-[#12171D] via-[#10161B] to-[#0D1410]"
+                : "bg-[#181B1F]"
+            }`}
+          >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-[#84D00B]/15 blur-3xl"
