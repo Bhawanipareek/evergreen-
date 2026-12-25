@@ -16,10 +16,10 @@ import { assetPath } from "@/lib/assetPath";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ANCHOR_STRIDE = 16;
-const ACTIVE_WINDOW_BACK = 38;
-const ACTIVE_WINDOW_AHEAD = 54;
-const EVICT_DISTANCE = 76;
+const ANCHOR_STRIDE = 24;
+const ACTIVE_WINDOW_BACK = 16;
+const ACTIVE_WINDOW_AHEAD = 26;
+const EVICT_DISTANCE = 48;
 
 // Exact pixel crop of plate_*.webp inside 1920x1080 frame_0719.webp for 1:1 grain-identical landing
 const DISH_SRC_W = 1920;

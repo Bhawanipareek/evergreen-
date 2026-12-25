@@ -135,7 +135,7 @@ export default function EvergreenMineralsPage() {
             <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:grid-rows-2">
               {/* Left Tall Card: 20+ with copper/green contour wave lines */}
               <div className="group relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden rounded-[4px] bg-[#1D1611] p-8 text-center text-white lg:col-span-6 lg:row-span-2 lg:min-h-[460px]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={COMPANY_METRICS[0].image}
                   alt="Manganese Mine Contour"
                   className="absolute inset-0 h-full w-full object-cover opacity-28 transition-transform duration-700 group-hover:scale-105"
@@ -180,7 +180,7 @@ export default function EvergreenMineralsPage() {
 
               {/* Top-Mid Card: 2200 MT/Month Production Capacity */}
               <div className="group relative flex min-h-[220px] flex-col items-center justify-center overflow-hidden rounded-[4px] bg-[#1E2429] p-6 text-center text-white lg:col-span-3">
-                <img
+                <img loading="lazy" decoding="async"
                   src={COMPANY_METRICS[1].image}
                   alt="2200 MT/Month Production Capacity"
                   className="absolute inset-0 h-full w-full object-cover opacity-48 transition-transform duration-700 group-hover:scale-105"
@@ -200,7 +200,7 @@ export default function EvergreenMineralsPage() {
 
               {/* Top-Right Card: 3 State-Of-The-Art Manufacturing Plants */}
               <div className="group relative flex min-h-[220px] flex-col items-center justify-center overflow-hidden rounded-[4px] bg-[#221D19] p-6 text-center text-white lg:col-span-3">
-                <img
+                <img loading="lazy" decoding="async"
                   src={COMPANY_METRICS[2].image}
                   alt="3 State-Of-The-Art Manufacturing Plants"
                   className="absolute inset-0 h-full w-full object-cover opacity-48 transition-transform duration-700 group-hover:scale-105"
@@ -220,7 +220,7 @@ export default function EvergreenMineralsPage() {
 
               {/* Bottom-Right Wide Card: 50MT Kiln Largest in Central India */}
               <div className="group relative flex min-h-[220px] flex-col items-center justify-center overflow-hidden rounded-[4px] bg-[#17222B] p-6 text-center text-white lg:col-span-6">
-                <img
+                <img loading="lazy" decoding="async"
                   src={COMPANY_METRICS[3].image}
                   onError={(e) => {
                     if (COMPANY_METRICS[3].fallbackImage) {
@@ -285,7 +285,7 @@ export default function EvergreenMineralsPage() {
               {visibleApplications.map((app) => (
                 <div key={app.id} className="group">
                   <div className="aspect-[4/3.65] w-full overflow-hidden rounded-[4px] bg-[#1B1F23]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={app.image}
                       onError={(e) => {
                         e.currentTarget.onerror = null;
@@ -386,7 +386,7 @@ export default function EvergreenMineralsPage() {
                   className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[4px] border border-black/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 >
                   <div className="h-52 w-full overflow-hidden bg-[#1D2226]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={guide.image}
                       onError={(e) => {
                         e.currentTarget.onerror = null;

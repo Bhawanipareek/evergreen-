@@ -112,7 +112,7 @@ export default function GalleryPage() {
                   className="group flex flex-col overflow-hidden rounded-[6px] border border-black/10 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-md"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#181B1F]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={item.image}
                       alt={item.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
@@ -166,7 +166,7 @@ export default function GalleryPage() {
             </button>
 
             <div className="relative aspect-[16/10] w-full bg-black">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activePhoto.image}
                 alt={activePhoto.title}
                 className="h-full w-full object-cover"

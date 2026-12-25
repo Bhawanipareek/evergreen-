@@ -88,7 +88,7 @@ export default function ProjectsPage() {
             PROJECTS HERO BANNER (Figma Industrial Minimalism)
         ========================================================= */}
         <section className="relative overflow-hidden bg-[#181B1F] pt-32 pb-20 text-white sm:pt-40 sm:pb-24">
-          <img
+          <img loading="lazy" decoding="async"
             src={assetPath("/frames/bento_mine_aerial.jpg")}
             alt="Evergreen Minerals Nagpur Operations"
             className="absolute inset-0 h-full w-full object-cover opacity-28"
@@ -185,7 +185,7 @@ export default function ProjectsPage() {
                 >
                   <div>
                     <div className="relative h-52 w-full overflow-hidden bg-[#181B1F]">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={project.image}
                         onError={(e) => {
                           e.currentTarget.onerror = null;
@@ -339,7 +339,7 @@ export default function ProjectsPage() {
                   className="group overflow-hidden rounded-[4px] border border-black/8 bg-white"
                 >
                   <div className="h-52 w-full overflow-hidden bg-[#181B1F]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={shot.src}
                       onError={(e) => {
                         if (shot.fallback) {
@@ -401,7 +401,7 @@ export default function ProjectsPage() {
             </div>
 
             <div className="mt-5 h-56 w-full overflow-hidden rounded-[4px] bg-[#181B1F]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={selectedProject.image}
                 onError={(e) => {
                   e.currentTarget.onerror = null;

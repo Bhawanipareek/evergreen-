@@ -74,7 +74,7 @@ export default function BlogArticleClient({ slug }: { slug: string }) {
               <article className="lg:col-span-8">
                 <Reveal>
                   <div className="overflow-hidden rounded-[6px] border border-black/10 bg-[#181B1F]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={assetPath(post.image)}
                       alt={post.title}
                       className="max-h-[420px] w-full object-cover"
@@ -202,7 +202,7 @@ export default function BlogArticleClient({ slug }: { slug: string }) {
                 >
                   <div>
                     <div className="h-44 w-full overflow-hidden bg-[#181B1F]">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={assetPath(item.image)}
                         alt={item.title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

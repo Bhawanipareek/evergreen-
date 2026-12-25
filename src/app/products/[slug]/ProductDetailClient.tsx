@@ -150,7 +150,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                     {product.formula}
                   </span>
                   <div className="mt-4 flex h-56 items-center justify-center sm:h-64">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={assetPath(product.plateImage)}
                       alt={product.name}
                       className="max-h-full w-full object-contain drop-shadow-2xl transition-transform duration-700 hover:scale-105"
@@ -311,7 +311,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                 >
                   <div>
                     <div className="flex h-36 items-center justify-center rounded-[4px] bg-[#F4F6F1] p-4">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={assetPath(item.plateImage)}
                         alt={item.name}
                         className="max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-106"

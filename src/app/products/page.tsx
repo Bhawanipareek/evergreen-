@@ -73,7 +73,7 @@ export default function ProductsPage() {
                 >
                   <div>
                     <div className="relative flex h-56 items-center justify-center overflow-hidden bg-gradient-to-b from-[#F4F6F1] to-[#E6ECE0] p-6">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={product.plateImage}
                         alt={product.name}
                         className="h-full w-full object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-108"

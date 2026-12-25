@@ -21,11 +21,13 @@ import CustomCursor from "@/components/CustomCursor";
 import {
   FloatingWhatsApp,
   GetInTouchCTA,
+  PageHero,
   Reveal,
   StaggerGrid,
 } from "@/components/MotionPrimitives";
 import AboutSatelliteScroll from "@/components/AboutSatelliteScroll";
 import { ABOUT_DATA } from "@/data/sitePages";
+import { COMPANY_METRICS } from "@/data/evergreen";
 
 const VALUE_ICONS = [Award, Leaf, HeartHandshake];
 
@@ -36,7 +38,28 @@ export default function AboutPage() {
       <Navbar />
 
       <main>
-        <AboutSatelliteScroll />
+        <PageHero
+          eyebrow={ABOUT_DATA.eyebrow}
+          title={
+            <>
+              {ABOUT_DATA.headline} —{" "}
+              <span className="text-[#84D00B]">Since 1992.</span>
+            </>
+          }
+          subtitle={ABOUT_DATA.subheadline}
+          bgImage="/images/bento_kiln.jpg"
+        >
+          <div className="grid grid-cols-2 gap-4 border-t border-white/12 pt-8 sm:grid-cols-4">
+            {COMPANY_METRICS.map((m) => (
+              <div key={m.value}>
+                <span className="font-heading block text-2xl font-semibold text-[#84D00B] sm:text-3xl">
+                  {m.value}
+                </span>
+                <span className="mt-1 block text-xs text-white/70">{m.label}</span>
+              </div>
+            ))}
+          </div>
+        </PageHero>
 
         {/* Story Section */}
         <section className="bg-[#FDFCFB] py-16 sm:py-24">
@@ -75,21 +98,21 @@ export default function AboutPage() {
               <Reveal delay={0.12} className="lg:col-span-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2 overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={assetPath("/images/bento_kiln.jpg")}
                       alt="Evergreen 50MT Rotary Kiln"
                       className="h-56 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-64"
                     />
                   </div>
                   <div className="overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={assetPath("/frames/bento_mine_aerial.jpg")}
                       alt="Manganese Mine Extraction"
                       className="h-40 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-44"
                     />
                   </div>
                   <div className="overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={assetPath("/frames/bento_powder_dish.jpg")}
                       alt="Refined Manganese Powder"
                       className="h-40 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-44"
@@ -100,6 +123,9 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        {/* Seamless Scroll-Driven Visual Interlude (No Text / No Video UI) */}
+        <AboutSatelliteScroll />
 
         {/* Leadership Team */}
         <section className="bg-[#EAF2E0] py-16 sm:py-24">

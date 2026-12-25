@@ -93,7 +93,7 @@ export default function BlogsPage() {
                       href={`/blogs/${post.slug}`}
                       className="block h-52 w-full overflow-hidden bg-[#181B1F]"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={post.image}
                         alt={post.title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-106"
