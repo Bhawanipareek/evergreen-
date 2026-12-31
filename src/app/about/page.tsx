@@ -131,50 +131,69 @@ export default function AboutPage() {
             NIGHT MODE — Seamless Day-to-Night Transition Below Satellite Map
         ===================================================================== */}
 
-        {/* Leadership Team (Midnight Obsidian + Ambient Glow) */}
-        <section className="relative overflow-hidden bg-[#0B0E11] py-16 text-white sm:py-24">
+        {/* Leadership Team — Staggered 3-Card Editorial Showcase (Night Mode) */}
+        <section className="relative overflow-hidden bg-[#0B0E11] py-20 text-white sm:py-28">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[560px] -translate-x-1/2 rounded-full bg-[#84D00B]/[0.07] blur-[120px]"
+            className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[620px] -translate-x-1/2 rounded-full bg-[#84D00B]/[0.08] blur-[120px]"
           />
-          <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-10">
-            <Reveal className="max-w-2xl">
-              <p className="text-[10px] font-bold tracking-[0.2em] text-[#84D00B] uppercase">
+          <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-10">
+            {/* Centered Editorial Header matching reference */}
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <p className="text-[11px] font-bold tracking-[0.24em] text-[#84D00B] uppercase">
                 LEADERSHIP
               </p>
-              <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight text-white sm:text-4xl">
-                Meet Our Leadership Team
+              <h2 className="font-heading mt-3 text-3xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl">
+                Meet Our Leadership Team.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/68">
-                Guided by visionaries, our leadership team is the source of innovation
-                that fosters growth and ensures excellence across every facility and client
-                partnership.
+              <p className="mt-3.5 text-sm leading-relaxed text-white/68 sm:text-base">
+                Guided by visionaries driving manganese excellence since 1992.
               </p>
             </Reveal>
 
-            <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {ABOUT_DATA.leadership.map((leader) => (
-                <div
+            {/* Staggered 3-Card Grid (Center card stepped down just like reference) */}
+            <StaggerGrid className="mt-14 grid grid-cols-1 items-start gap-7 md:grid-cols-3 lg:gap-9">
+              {ABOUT_DATA.leadership.map((leader, idx) => (
+                <article
                   key={leader.name}
-                  className="group rounded-[6px] border border-white/10 bg-[#12171D]/90 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 hover:shadow-[0_12px_40px_rgba(132,208,11,0.08)] sm:p-7"
+                  className={`group overflow-hidden rounded-[14px] border border-white/10 bg-[#12171D] shadow-xl shadow-black/35 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#84D00B]/55 hover:shadow-[0_18px_48px_rgba(132,208,11,0.12)] ${
+                    idx === 1 ? "md:mt-14" : ""
+                  }`}
                 >
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[6px] border border-[#84D00B]/30 bg-[#182114] font-heading text-lg font-bold text-[#84D00B] transition-transform duration-300 group-hover:scale-105">
-                      {leader.initials}
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-lg font-semibold text-white">
-                        {leader.name}
-                      </h3>
-                      <p className="text-xs font-semibold tracking-wide text-[#84D00B] uppercase">
-                        {leader.role}
-                      </p>
+                  {/* Upper Studio Portrait Stage */}
+                  <div className="relative aspect-[1/0.96] w-full overflow-hidden bg-[#F6F7F4]">
+                    <img
+                      src={leader.image}
+                      alt={leader.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+
+                    {/* Floating Name Pill Badge (exact bottom-right position) */}
+                    <div className="absolute right-2.5 bottom-2.5 z-10 inline-flex min-w-[148px] items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-[11px] font-semibold text-[#14181B] shadow-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#68B000]" />
+                      <span>{leader.name}</span>
                     </div>
                   </div>
-                  <p className="mt-4 text-xs leading-relaxed text-white/68 sm:text-[13.5px]">
-                    {leader.bio}
-                  </p>
-                </div>
+
+                  {/* Signature Numbered Accent Strip (01 / 02 / 03) */}
+                  <div className="bg-[#DCE8C8] px-6 py-2.5">
+                    <span className="font-heading text-xs font-bold tracking-wider text-[#14181B]">
+                      {leader.number}
+                    </span>
+                  </div>
+
+                  {/* Dark Nocturnal Info Body */}
+                  <div className="p-6 sm:p-7">
+                    <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
+                      {leader.role}
+                    </h3>
+                    <p className="mt-2.5 text-xs leading-relaxed text-white/68 sm:text-[13.5px]">
+                      {leader.bio}
+                    </p>
+                  </div>
+                </article>
               ))}
             </StaggerGrid>
           </div>

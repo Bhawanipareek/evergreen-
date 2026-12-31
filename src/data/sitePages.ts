@@ -1,9 +1,11 @@
 import { assetPath } from "@/lib/assetPath";
 
 export interface LeadershipMember {
+  number: string;
   name: string;
   role: string;
   initials: string;
+  image: string;
   bio: string;
 }
 
@@ -74,21 +76,27 @@ export const ABOUT_DATA = {
   ],
   leadership: [
     {
+      number: "01",
       name: "Mr. J P Sharma",
       role: "Managing Director",
       initials: "JP",
+      image: assetPath("/images/leader_1.webp"),
       bio: "Visionary founder of Empire Group and Evergreen Minerals, pioneering sustainable manganese processing and industrial growth since 1992.",
     },
     {
+      number: "02",
       name: "Mr. Yash Sharma",
       role: "Director",
       initials: "YS",
+      image: assetPath("/images/leader_2.webp"),
       bio: "Driving modern plant operations, international quality certifications, and global commercial partnerships across key industrial sectors.",
     },
     {
+      number: "03",
       name: "Mr. Vipul Sharma",
       role: "Director",
       initials: "VS",
+      image: assetPath("/images/leader_3.webp"),
       bio: "Leading strategic infrastructure expansion, logistics integration, and multi-unit production excellence across Central India.",
     },
   ] as LeadershipMember[],
