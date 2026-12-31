@@ -26,35 +26,32 @@ interface ParticleSpec {
 }
 
 const PARTICLE_SPECS: Record<string, ParticleSpec> = {
-  battery: { color: "#9cf018", count: 22, size: 0.032, mode: "motes" },
-  "glass-ceramics": { color: "#ff9436", count: 26, size: 0.034, mode: "sparks" },
+  battery: { color: "#9cf018", count: 22, size: 0.034, mode: "motes" },
+  "glass-ceramics": { color: "#ff9436", count: 26, size: 0.036, mode: "sparks" },
   "optimizing-health": { color: "#f5d0da", count: 18, size: 0.036, mode: "motes" },
   agriculture: { color: "#f3c1cd", count: 22, size: 0.034, mode: "crystals" },
-  "animal-nutrition": { color: "#ffe3a3", count: 24, size: 0.03, mode: "pellets" },
-  "water-treatment": { color: "#e6f8ff", count: 24, size: 0.03, mode: "bubbles" },
-  "steel-ferroalloys": { color: "#ffb84d", count: 32, size: 0.032, mode: "sparks" },
+  "animal-nutrition": { color: "#ffe3a3", count: 24, size: 0.032, mode: "pellets" },
+  "water-treatment": { color: "#e6f8ff", count: 24, size: 0.032, mode: "bubbles" },
+  "steel-ferroalloys": { color: "#ffb84d", count: 32, size: 0.034, mode: "sparks" },
 };
 
 const VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform vec2 uPointer;
-  uniform sampler2D uMap;
   varying vec2 vUv;
   varying vec3 vWorldPos;
 
   void main() {
     vUv = uv;
-    // Sample luminance for subtle 3D micro-relief displacement
-    vec3 tex = texture2D(uMap, uv).rgb;
-    float lum = dot(tex, vec3(0.299, 0.587, 0.114));
-
     vec3 pos = position;
-    // Gentle 3D depth relief + organic breathing perspective wave
-    float edgeMask = smoothstep(0.0, 0.14, uv.x) * smoothstep(1.0, 0.86, uv.x)
-                   * smoothstep(0.0, 0.14, uv.y) * smoothstep(1.0, 0.86, uv.y);
-    pos.z += (lum - 0.45) * 0.14 * edgeMask;
-    pos.x += uPointer.x * (lum - 0.5) * 0.07 * edgeMask;
-    pos.y += uPointer.y * (lum - 0.5) * 0.07 * edgeMask;
+
+    // Smooth 3D lens curvature & interactive depth wave (no vertex texture fetch -> 100% GPU safe)
+    float edgeMask = smoothstep(0.0, 0.16, uv.x) * smoothstep(1.0, 0.84, uv.x)
+                   * smoothstep(0.0, 0.16, uv.y) * smoothstep(1.0, 0.84, uv.y);
+    float dome = sin(uv.x * 3.14159) * sin(uv.y * 3.14159);
+    pos.z += dome * 0.09 + sin(uTime * 1.4 + uv.x * 3.0 + uv.y * 2.0) * 0.018 * edgeMask;
+    pos.x += uPointer.x * dome * 0.045;
+    pos.y += uPointer.y * dome * 0.045;
 
     vec4 world = modelMatrix * vec4(pos, 1.0);
     vWorldPos = world.xyz;
@@ -67,7 +64,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 
   uniform sampler2D uMap;
   uniform float uTime;
-  uniform int uMode;
+  uniform float uMode;
   uniform vec2 uPointer;
   uniform vec2 uTexel;
 
@@ -81,45 +78,46 @@ const FRAGMENT_SHADER = /* glsl */ `
   void main() {
     vec2 uv = vUv;
     float t = uTime;
+    int mode = int(uMode + 0.5);
 
     // ---------------- Per-Industry Photorealistic Motion Deformation ----------------
-    if (uMode == 1) {
+    if (mode == 1) {
       // Glass & Ceramics: convective furnace heat-haze shimmer inside glowing arch
       float furnaceMask = smoothstep(0.18, 0.55, uv.x) * smoothstep(0.92, 0.55, uv.x)
                         * smoothstep(0.12, 0.5, uv.y);
-      uv.x += sin(uv.y * 28.0 - t * 3.8) * 0.0035 * furnaceMask;
-      uv.y += cos(uv.x * 22.0 - t * 3.1) * 0.0025 * furnaceMask;
-    } else if (uMode == 3) {
-      // Agriculture: gentle morning breeze swaying the green crop leaves (upper region)
+      uv.x += sin(uv.y * 28.0 - t * 3.8) * 0.004 * furnaceMask;
+      uv.y += cos(uv.x * 22.0 - t * 3.1) * 0.003 * furnaceMask;
+    } else if (mode == 3) {
+      // Agriculture: gentle morning breeze swaying the green crop leaves
       float leafMask = smoothstep(0.32, 0.78, uv.y) * smoothstep(0.08, 0.25, uv.x) * smoothstep(0.92, 0.75, uv.x);
-      uv.x += sin(t * 1.85 + uv.y * 5.0) * 0.0085 * leafMask;
-      uv.y += cos(t * 1.5 + uv.x * 4.0) * 0.003 * leafMask;
-    } else if (uMode == 4) {
+      uv.x += sin(t * 1.9 + uv.y * 5.5) * 0.0095 * leafMask;
+      uv.y += cos(t * 1.55 + uv.x * 4.2) * 0.0035 * leafMask;
+    } else if (mode == 4) {
       // Animal Nutrition (Real Cow, Sheep, Hen & Fish):
-      // 1) Living water ripples & swimming motion in the foreground glass aquaculture trough (uv.y < 0.27)
-      float waterMask = smoothstep(0.28, 0.04, uv.y) * smoothstep(0.08, 0.22, uv.x) * smoothstep(0.92, 0.78, uv.x);
-      float rippleX = sin(uv.x * 34.0 - t * 3.6 + uv.y * 18.0) * 0.0048;
-      float rippleY = cos(uv.y * 40.0 - t * 3.0 + uv.x * 14.0) * 0.0036;
+      // 1) Living water ripples & swimming motion in the foreground glass aquaculture trough (uv.y < 0.28)
+      float waterMask = smoothstep(0.29, 0.03, uv.y) * smoothstep(0.06, 0.20, uv.x) * smoothstep(0.94, 0.80, uv.x);
+      float rippleX = sin(uv.x * 34.0 - t * 3.8 + uv.y * 18.0) * 0.0055;
+      float rippleY = cos(uv.y * 40.0 - t * 3.1 + uv.x * 14.0) * 0.0042;
       uv += vec2(rippleX, rippleY) * waterMask;
 
-      // 2) Subtle living breathing micro-motion on Sheep (left), Cow (top-center), and Hen (right)
-      float sheepMask = exp(-pow((uv.x - 0.20) * 3.8, 2.0) - pow((uv.y - 0.56) * 3.6, 2.0));
-      float cowMask   = exp(-pow((uv.x - 0.53) * 4.2, 2.0) - pow((uv.y - 0.66) * 3.4, 2.0));
-      float henMask   = exp(-pow((uv.x - 0.77) * 4.6, 2.0) - pow((uv.y - 0.48) * 4.2, 2.0));
+      // 2) Organic breathing & pecking micro-motion on Sheep (left), Cow (center), and Hen (right)
+      float sheepMask = exp(-pow((uv.x - 0.20) * 3.6, 2.0) - pow((uv.y - 0.56) * 3.4, 2.0));
+      float cowMask   = exp(-pow((uv.x - 0.53) * 4.0, 2.0) - pow((uv.y - 0.66) * 3.2, 2.0));
+      float henMask   = exp(-pow((uv.x - 0.77) * 4.4, 2.0) - pow((uv.y - 0.48) * 4.0, 2.0));
 
-      uv.y += sin(t * 2.1) * 0.0032 * sheepMask;
-      uv.y += sin(t * 1.7 + 1.2) * 0.0036 * cowMask;
-      uv.x += sin(t * 3.4) * 0.0038 * henMask;
-      uv.y += abs(sin(t * 3.4)) * 0.0032 * henMask;
-    } else if (uMode == 5) {
-      // Water Treatment: realistic liquid water refraction & ripples inside the central glass
+      uv.y += sin(t * 2.2) * 0.004 * sheepMask;
+      uv.y += sin(t * 1.8 + 1.2) * 0.0045 * cowMask;
+      uv.x += sin(t * 3.6) * 0.0045 * henMask;
+      uv.y += abs(sin(t * 3.6)) * 0.004 * henMask;
+    } else if (mode == 5) {
+      // Water Treatment: liquid water refraction & ripples inside the central glass
       float glassMask = exp(-pow((uv.x - 0.49) * 4.2, 2.0)) * smoothstep(0.18, 0.34, uv.y) * smoothstep(0.76, 0.58, uv.y);
-      uv.x += sin(uv.y * 36.0 - t * 3.2) * 0.0045 * glassMask;
-      uv.y += cos(uv.x * 30.0 - t * 2.6) * 0.0032 * glassMask;
-    } else if (uMode == 6) {
-      // Steel & Ferroalloys: foundry molten-pour heat distortion in background
+      uv.x += sin(uv.y * 36.0 - t * 3.2) * 0.005 * glassMask;
+      uv.y += cos(uv.x * 30.0 - t * 2.6) * 0.0036 * glassMask;
+    } else if (mode == 6) {
+      // Steel & Ferroalloys: foundry molten-pour heat distortion
       float pourMask = exp(-pow((uv.x - 0.38) * 3.6, 2.0) - pow((uv.y - 0.66) * 3.6, 2.0));
-      uv.x += sin(uv.y * 38.0 - t * 5.2) * 0.0038 * pourMask;
+      uv.x += sin(uv.y * 38.0 - t * 5.2) * 0.0045 * pourMask;
     }
 
     uv = clamp(uv, vec2(0.002), vec2(0.998));
@@ -131,64 +129,56 @@ const FRAGMENT_SHADER = /* glsl */ `
     float hD = luma(texture2D(uMap, uv - vec2(0.0, uTexel.y)).rgb);
     float hU = luma(texture2D(uMap, uv + vec2(0.0, uTexel.y)).rgb);
 
-    vec3 normal = normalize(vec3((hL - hR) * 2.3, (hD - hU) * 2.3, 1.0));
+    vec3 normal = normalize(vec3((hL - hR) * 2.2, (hD - hU) * 2.2, 1.0));
 
-    // Local micro-texture variance estimates physical surface roughness (wool/soil/brick = rough, metal/glass/water = smooth)
     float grad = length(vec2(hR - hL, hU - hD));
-    float roughness = clamp(0.22 + grad * 1.65, 0.14, 0.94);
-    float shininess = mix(64.0, 7.0, roughness);
+    float roughness = clamp(0.24 + grad * 1.6, 0.16, 0.94);
+    float shininess = mix(56.0, 7.0, roughness);
 
-    // Moving 3D studio key light + interactive pointer offset
     vec3 lightPos = vec3(
       sin(t * 0.85) * 1.15 + uPointer.x * 0.9,
       cos(t * 0.65) * 0.85 + 0.45 + uPointer.y * 0.7,
-      1.65
+      1.75
     );
     vec3 lightDir = normalize(lightPos - vWorldPos);
     vec3 viewDir  = normalize(vec3(0.0, 0.0, 2.8) - vWorldPos);
     vec3 halfDir  = normalize(lightDir + viewDir);
 
     float ndl = max(dot(normal, lightDir), 0.0);
-    float spec = pow(max(dot(normal, halfDir), 0.0), shininess) * (1.0 - roughness * 0.72);
+    float spec = pow(max(dot(normal, halfDir), 0.0), shininess) * (1.0 - roughness * 0.75);
 
-    // Subtle moving shadow / relief contrast + PBR specular sheen
-    vec3 litColor = baseColor * (0.93 + 0.13 * ndl) + vec3(1.0, 0.98, 0.94) * spec * 0.24;
+    // Subtle moving relief shadow + PBR specular sheen preserving 100% photographic richness
+    vec3 litColor = baseColor * (0.95 + 0.11 * ndl) + baseColor * spec * 0.35 + vec3(1.0, 0.98, 0.94) * spec * 0.12;
 
     // ---------------- Per-Industry Atmospheric Lighting Accents ----------------
-    if (uMode == 0) {
-      // Battery: subtle travelling emerald charge sheen across battery cells
-      float wave = smoothstep(0.32, 0.0, abs( fract(t * 0.24) * 1.6 - 0.3 - (uv.x * 0.6 + uv.y * 0.4) ));
-      litColor += vec3(0.52, 0.82, 0.05) * wave * 0.11;
-    } else if (uMode == 1) {
-      // Glass & Ceramics: breathing molten furnace glow
+    if (mode == 0) {
+      float wave = smoothstep(0.32, 0.0, abs(fract(t * 0.24) * 1.6 - 0.3 - (uv.x * 0.6 + uv.y * 0.4)));
+      litColor += vec3(0.52, 0.82, 0.05) * wave * 0.10;
+    } else if (mode == 1) {
       float glow = (0.5 + 0.5 * sin(t * 3.1)) * smoothstep(0.65, 0.15, length(uv - vec2(0.58, 0.50)));
-      litColor += vec3(1.0, 0.44, 0.08) * glow * 0.16;
-    } else if (uMode == 3) {
-      // Agriculture: warm golden sunray sweep + sparkling pink MnSO4 crystal glints
+      litColor += vec3(1.0, 0.44, 0.08) * glow * 0.15;
+    } else if (mode == 3) {
       float sunRay = smoothstep(0.55, 0.0, abs((uv.x + uv.y * 0.55) - (0.75 + sin(t * 0.5) * 0.25)));
       litColor += vec3(1.0, 0.86, 0.55) * sunRay * 0.08;
-    } else if (uMode == 4) {
-      // Animal Nutrition: shimmering water caustics in fish trough + warm golden-hour rim light
-      float waterBand = smoothstep(0.27, 0.03, uv.y);
+    } else if (mode == 4) {
+      float waterBand = smoothstep(0.28, 0.03, uv.y);
       float caustic = pow(max(0.0, sin(uv.x * 42.0 + t * 3.4) * cos(uv.y * 36.0 - t * 2.8)), 3.0);
       litColor += vec3(0.75, 0.92, 1.0) * caustic * waterBand * 0.18;
       float goldenSun = (0.5 + 0.5 * sin(t * 0.7)) * smoothstep(0.9, 0.1, length(uv - vec2(0.12, 0.88)));
       litColor += vec3(1.0, 0.82, 0.46) * goldenSun * 0.09;
-    } else if (uMode == 5) {
-      // Water Treatment: crisp sunlight caustics dancing through the clear water glass
+    } else if (mode == 5) {
       float causticMask = exp(-pow((uv.x - 0.50) * 4.0, 2.0) - pow((uv.y - 0.45) * 3.2, 2.0));
       float c = pow(max(0.0, sin(uv.x * 38.0 - t * 2.8) * sin(uv.y * 32.0 + t * 2.3)), 2.0);
       litColor += vec3(0.82, 0.96, 1.0) * c * causticMask * 0.14;
-    } else if (uMode == 6) {
-      // Steel & Ferroalloys: pulsing white-hot molten steel pour reflection on steel beams
+    } else if (mode == 6) {
       float molten = (0.55 + 0.45 * sin(t * 4.4 + sin(t * 9.0) * 0.4))
-                   * exp(-pow((uv.x - 0.39) * 3.0, 2.0) - pow((uv.y - 0.63) * 2.8, 2.0));
-      litColor += vec3(1.0, 0.55, 0.12) * molten * 0.24;
+                   * exp(-pow((uv.x - 0.39) * 3.0, 2.0) - pow((uv.y - 0.63) * 2.8, 2.8));
+      litColor += vec3(1.0, 0.55, 0.12) * molten * 0.22;
     }
 
-    // Soft studio edge shadow vignette for grounded depth
-    float vig = smoothstep(0.98, 0.38, length((vUv - 0.5) * vec2(1.08, 1.12)));
-    litColor *= mix(0.76, 1.03, vig);
+    // Soft studio edge shadow vignette
+    float vig = smoothstep(1.02, 0.36, length((vUv - 0.5) * vec2(1.06, 1.1)));
+    litColor *= mix(0.82, 1.02, vig);
 
     gl_FragColor = vec4(litColor, 1.0);
   }
@@ -226,7 +216,7 @@ function AtmosphericParticles({ id }: { id: string }) {
     const sd = Array.from({ length: maxCount }).map(() => ({
       x: (rand() - 0.5) * 2.4,
       y: (rand() - 0.5) * 2.0,
-      z: 0.12 + rand() * 0.35,
+      z: 0.14 + rand() * 0.3,
       phase: rand(),
       speed: 0.3 + rand() * 0.55,
       drift: (rand() - 0.5) * 0.9,
@@ -248,23 +238,18 @@ function AtmosphericParticles({ id }: { id: string }) {
       let y = d.y;
 
       if (spec.mode === "sparks") {
-        // Hot foundry / furnace sparks rising & arcing
         x = d.x * 0.65 + d.drift * p;
         y = -0.85 + p * 1.95;
       } else if (spec.mode === "bubbles") {
-        // Crystal micro-bubbles rising inside the water glass
         x = d.x * 0.28 + Math.sin(t * 3 + i) * 0.035;
         y = -0.55 + p * 1.15;
       } else if (spec.mode === "pellets") {
-        // Warm golden dust motes & water droplets in Animal Nutrition scene
         x = d.x + Math.sin(t * 1.1 + i) * 0.08;
         y = -0.75 + p * 1.65;
       } else if (spec.mode === "crystals") {
-        // Gentle glistening micronutrient crystal dust settling toward soil
         x = d.x * 0.8 + Math.sin(t * 1.3 + i) * 0.05;
         y = 0.85 - p * 1.55;
       } else {
-        // Soft floating studio bokeh motes
         x = d.x + Math.sin(t * 0.9 + i) * 0.1;
         y = d.y + Math.cos(t * 0.8 + i * 1.3) * 0.12;
       }
@@ -274,7 +259,6 @@ function AtmosphericParticles({ id }: { id: string }) {
       arr[i * 3 + 2] = d.z;
     }
 
-    // Hide unused slots offscreen
     for (let i = spec.count; i < 36; i++) {
       arr[i * 3 + 2] = -50;
     }
@@ -285,17 +269,14 @@ function AtmosphericParticles({ id }: { id: string }) {
   return (
     <points ref={pointsRef}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         map={spriteTex}
         color={spec.color}
         size={spec.size}
         transparent
-        opacity={0.72}
+        opacity={0.75}
         blending={THREE.AdditiveBlending}
         depthWrite={false}
         sizeAttenuation
@@ -319,65 +300,67 @@ function PhotorealCinemagraphPlane({
 
   useEffect(() => {
     let active = true;
-    const loader = new THREE.TextureLoader();
-    loader.load(
-      imageSrc,
-      (tex) => {
-        if (!active) {
-          tex.dispose();
-          return;
-        }
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.minFilter = THREE.LinearFilter;
-        tex.magFilter = THREE.LinearFilter;
-        tex.generateMipmaps = false;
-        setTexture((prev) => {
-          if (prev && prev !== tex) prev.dispose();
-          return tex;
-        });
-      },
-      undefined,
-      () => {
-        // Fallback handled cleanly by underlying <img>
-      }
-    );
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.decoding = "async";
+    img.onload = () => {
+      if (!active) return;
+      const tex = new THREE.Texture(img);
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      tex.needsUpdate = true;
+      setTexture((prev) => {
+        if (prev && prev !== tex) prev.dispose();
+        return tex;
+      });
+    };
+    img.src = imageSrc;
+
     return () => {
       active = false;
     };
   }, [imageSrc]);
 
-  const uniforms = useMemo(
-    () => ({
-      uMap: { value: null as THREE.Texture | null },
-      uTime: { value: 0 },
-      uMode: { value: 0 },
-      uPointer: { value: new THREE.Vector2(0, 0) },
-      uTexel: { value: new THREE.Vector2(1 / 1024, 1 / 768) },
-    }),
-    []
-  );
+  // Build explicit THREE.ShaderMaterial directly bound to loaded texture (avoids R3F uniform-cloning null bug!)
+  const material = useMemo(() => {
+    if (!texture) return null;
+    const img = texture.image as { width?: number; height?: number } | undefined;
+    const w = img?.width || 1024;
+    const h = img?.height || 768;
+
+    return new THREE.ShaderMaterial({
+      uniforms: {
+        uMap: { value: texture },
+        uTime: { value: 0 },
+        uMode: { value: MODE_MAP[id] ?? 0 },
+        uPointer: { value: new THREE.Vector2(0, 0) },
+        uTexel: { value: new THREE.Vector2(1 / w, 1 / h) },
+      },
+      vertexShader: VERTEX_SHADER,
+      fragmentShader: FRAGMENT_SHADER,
+    });
+  }, [texture, id]);
 
   useEffect(() => {
-    if (texture) {
-      uniforms.uMap.value = texture;
-      const img = texture.image as { width?: number; height?: number } | undefined;
-      if (img?.width && img?.height) {
-        uniforms.uTexel.value.set(1 / img.width, 1 / img.height);
-      }
-    }
-  }, [texture, uniforms]);
+    return () => {
+      material?.dispose();
+    };
+  }, [material]);
 
   useFrame(({ clock }) => {
+    if (!material) return;
     const t = clock.elapsedTime;
-    uniforms.uTime.value = t;
-    uniforms.uMode.value = MODE_MAP[id] ?? 0;
-    uniforms.uPointer.value.lerp(
+    material.uniforms.uTime.value = t;
+    material.uniforms.uMode.value = MODE_MAP[id] ?? 0;
+    (material.uniforms.uPointer.value as THREE.Vector2).lerp(
       new THREE.Vector2(pointerRef.current.x, pointerRef.current.y),
       0.08
     );
 
     if (meshRef.current) {
-      // Smooth 3D breathing camera drift + interactive mouse tilt
       const targetRotY = pointerRef.current.x * 0.085 + Math.sin(t * 0.55) * 0.03;
       const targetRotX = -pointerRef.current.y * 0.07 + Math.cos(t * 0.45) * 0.022;
       meshRef.current.rotation.y = THREE.MathUtils.lerp(
@@ -393,20 +376,14 @@ function PhotorealCinemagraphPlane({
     }
   });
 
-  if (!texture) return null;
+  if (!texture || !material) return null;
 
-  // Overscan 1.1x so 3D tilt & relief displacement never expose card edges
   const planeW = viewport.width * 1.12;
   const planeH = viewport.height * 1.12;
 
   return (
-    <mesh ref={meshRef}>
-      <planeGeometry args={[planeW, planeH, 48, 48]} />
-      <shaderMaterial
-        uniforms={uniforms}
-        vertexShader={VERTEX_SHADER}
-        fragmentShader={FRAGMENT_SHADER}
-      />
+    <mesh ref={meshRef} material={material}>
+      <planeGeometry args={[planeW, planeH, 40, 40]} />
     </mesh>
   );
 }
@@ -440,7 +417,7 @@ class SceneErrorBoundary extends Component<
     return { failed: true };
   }
   componentDidCatch() {
-    // Graceful silent fallback to photorealistic image
+    // Graceful silent fallback
   }
   render() {
     return this.state.failed ? this.props.fallback : this.props.children;
@@ -512,7 +489,6 @@ export default function IndustryAnimation3D({
         background: `radial-gradient(circle at 50% 42%, ${accentTo} 0%, ${accentFrom} 75%, #0f1215 100%)`,
       }}
     >
-      {/* Underlying photorealistic plate ensures instant 0ms paint with zero flash */}
       {fallback}
 
       {supported && !contextLost && mountScene && (
