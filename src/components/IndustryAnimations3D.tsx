@@ -443,30 +443,381 @@ function AgricultureScene() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                           5. Animal Nutrition                              */
+/*          5. Animal Nutrition — Cow, Sheep, Hen & Fish 3D Diorama           */
 /* -------------------------------------------------------------------------- */
+
+function Cow3D() {
+  const headRef = useRef<THREE.Group>(null);
+  const tailRef = useRef<THREE.Mesh>(null);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    if (headRef.current) {
+      // Gentle grazing / chewing nod toward center feed bowl
+      headRef.current.rotation.z = -0.22 + Math.sin(t * 2.4) * 0.18;
+      headRef.current.rotation.y = Math.sin(t * 1.3) * 0.1;
+    }
+    if (tailRef.current) {
+      tailRef.current.rotation.x = Math.sin(t * 4.2) * 0.28;
+    }
+  });
+
+  return (
+    <group scale={0.78}>
+      {/* Cream-white dairy body */}
+      <mesh castShadow receiveShadow position={[0, 0.42, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <capsuleGeometry args={[0.21, 0.34, 10, 18]} />
+        <meshStandardMaterial color="#f6f4ee" roughness={0.68} />
+      </mesh>
+      {/* Black dairy patches */}
+      <mesh castShadow position={[0.04, 0.54, 0.13]} scale={[0.14, 0.1, 0.09]}>
+        <sphereGeometry args={[1, 14, 12]} />
+        <meshStandardMaterial color="#202428" roughness={0.75} />
+      </mesh>
+      <mesh castShadow position={[-0.12, 0.48, -0.14]} scale={[0.13, 0.11, 0.08]}>
+        <sphereGeometry args={[1, 14, 12]} />
+        <meshStandardMaterial color="#202428" roughness={0.75} />
+      </mesh>
+
+      {/* 4 Legs + Dark Hooves */}
+      {(
+        [
+          [0.18, 0.16, 0.11],
+          [0.18, 0.16, -0.11],
+          [-0.18, 0.16, 0.11],
+          [-0.18, 0.16, -0.11],
+        ] as [number, number, number][]
+      ).map((lp, idx) => (
+        <group key={idx} position={lp}>
+          <mesh castShadow receiveShadow>
+            <cylinderGeometry args={[0.042, 0.036, 0.32, 10]} />
+            <meshStandardMaterial color="#f2efe8" roughness={0.7} />
+          </mesh>
+          <mesh position={[0, -0.15, 0]}>
+            <cylinderGeometry args={[0.038, 0.04, 0.05, 10]} />
+            <meshStandardMaterial color="#262a2e" roughness={0.6} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Swishing Tail */}
+      <mesh ref={tailRef} position={[-0.36, 0.44, 0]} rotation={[0, 0, -0.35]}>
+        <cylinderGeometry args={[0.015, 0.022, 0.26, 8]} />
+        <meshStandardMaterial color="#23272b" roughness={0.75} />
+      </mesh>
+
+      {/* Articulated Cow Head */}
+      <group ref={headRef} position={[0.32, 0.54, 0]}>
+        <mesh castShadow receiveShadow position={[0.1, 0.02, 0]} scale={[1.15, 0.95, 0.9]}>
+          <sphereGeometry args={[0.145, 18, 16]} />
+          <meshStandardMaterial color="#f6f4ee" roughness={0.65} />
+        </mesh>
+        {/* Forehead dark spot */}
+        <mesh position={[0.08, 0.12, 0.05]} scale={[0.07, 0.045, 0.06]}>
+          <sphereGeometry args={[1, 10, 10]} />
+          <meshStandardMaterial color="#202428" roughness={0.75} />
+        </mesh>
+        {/* Pink Snout */}
+        <mesh castShadow position={[0.22, -0.03, 0]} scale={[0.75, 0.65, 0.88]}>
+          <sphereGeometry args={[0.11, 16, 14]} />
+          <meshPhysicalMaterial color="#f3b2be" roughness={0.45} clearcoat={0.4} />
+        </mesh>
+        {/* Shiny Eyes */}
+        <mesh position={[0.16, 0.06, 0.1]}>
+          <sphereGeometry args={[0.022, 10, 10]} />
+          <meshPhysicalMaterial color="#111417" roughness={0.1} clearcoat={1} />
+        </mesh>
+        <mesh position={[0.16, 0.06, -0.1]}>
+          <sphereGeometry args={[0.022, 10, 10]} />
+          <meshPhysicalMaterial color="#111417" roughness={0.1} clearcoat={1} />
+        </mesh>
+        {/* Little Ivory Horns */}
+        <mesh position={[0.05, 0.16, 0.09]} rotation={[0.35, 0, -0.2]}>
+          <coneGeometry args={[0.024, 0.09, 10]} />
+          <meshStandardMaterial color="#e7dec8" roughness={0.35} />
+        </mesh>
+        <mesh position={[0.05, 0.16, -0.09]} rotation={[-0.35, 0, -0.2]}>
+          <coneGeometry args={[0.024, 0.09, 10]} />
+          <meshStandardMaterial color="#e7dec8" roughness={0.35} />
+        </mesh>
+        {/* Ears */}
+        <mesh position={[0.04, 0.08, 0.15]} rotation={[0.5, 0, 0]} scale={[0.5, 0.25, 1]}>
+          <sphereGeometry args={[0.07, 10, 10]} />
+          <meshStandardMaterial color="#23272b" roughness={0.75} />
+        </mesh>
+        <mesh position={[0.04, 0.08, -0.15]} rotation={[-0.5, 0, 0]} scale={[0.5, 0.25, 1]}>
+          <sphereGeometry args={[0.07, 10, 10]} />
+          <meshStandardMaterial color="#23272b" roughness={0.75} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+const WOOL_PUFFS: [number, number, number, number][] = [
+  [0, 0.4, 0, 0.23],
+  [0.14, 0.42, 0.07, 0.17],
+  [0.14, 0.42, -0.07, 0.17],
+  [-0.14, 0.41, 0.07, 0.17],
+  [-0.14, 0.41, -0.07, 0.17],
+  [0, 0.51, 0, 0.18],
+  [-0.22, 0.39, 0, 0.14],
+];
+
+function Sheep3D() {
+  const bodyRef = useRef<THREE.Group>(null);
+  const headRef = useRef<THREE.Group>(null);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    if (bodyRef.current) {
+      // Cozy gentle wool-bounce
+      bodyRef.current.position.y = Math.abs(Math.sin(t * 2.8)) * 0.045;
+    }
+    if (headRef.current) {
+      headRef.current.rotation.z = -0.15 + Math.sin(t * 3.2 + 1) * 0.14;
+    }
+  });
+
+  return (
+    <group ref={bodyRef} scale={0.78}>
+      {/* Fluffy Matte Wool Cloud Coat (high roughness = soft wool!) */}
+      {WOOL_PUFFS.map(([x, y, z, r], idx) => (
+        <mesh castShadow receiveShadow key={idx} position={[x, y, z]}>
+          <sphereGeometry args={[r, 16, 14]} />
+          <meshStandardMaterial color="#faf8f2" roughness={0.96} metalness={0} />
+        </mesh>
+      ))}
+
+      {/* 4 Dark Charcoal Stubby Legs */}
+      {(
+        [
+          [0.13, 0.14, 0.09],
+          [0.13, 0.14, -0.09],
+          [-0.13, 0.14, 0.09],
+          [-0.13, 0.14, -0.09],
+        ] as [number, number, number][]
+      ).map((lp, idx) => (
+        <mesh castShadow key={idx} position={lp}>
+          <cylinderGeometry args={[0.035, 0.03, 0.28, 10]} />
+          <meshStandardMaterial color="#272b31" roughness={0.75} />
+        </mesh>
+      ))}
+
+      {/* Dark Charcoal Face + Wool Tuft Crown */}
+      <group ref={headRef} position={[0.26, 0.46, 0]}>
+        <mesh castShadow position={[0.06, 0, 0]} scale={[1.15, 0.92, 0.85]}>
+          <sphereGeometry args={[0.12, 16, 14]} />
+          <meshStandardMaterial color="#272b31" roughness={0.68} />
+        </mesh>
+        {/* Fluffy forehead wool cap */}
+        <mesh castShadow position={[0.02, 0.1, 0]}>
+          <sphereGeometry args={[0.085, 12, 10]} />
+          <meshStandardMaterial color="#faf8f2" roughness={0.96} />
+        </mesh>
+        {/* Floppy Ears */}
+        <mesh position={[0.02, 0.03, 0.12]} rotation={[0.6, 0, 0]} scale={[0.45, 0.25, 1]}>
+          <sphereGeometry args={[0.065, 10, 10]} />
+          <meshStandardMaterial color="#272b31" roughness={0.7} />
+        </mesh>
+        <mesh position={[0.02, 0.03, -0.12]} rotation={[-0.6, 0, 0]} scale={[0.45, 0.25, 1]}>
+          <sphereGeometry args={[0.065, 10, 10]} />
+          <meshStandardMaterial color="#272b31" roughness={0.7} />
+        </mesh>
+        {/* Bright Eyes */}
+        <mesh position={[0.13, 0.03, 0.075]}>
+          <sphereGeometry args={[0.02, 10, 10]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+        <mesh position={[0.13, 0.03, -0.075]}>
+          <sphereGeometry args={[0.02, 10, 10]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+function Hen3D() {
+  const peckRef = useRef<THREE.Group>(null);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    if (peckRef.current) {
+      // Rhythmic poultry pecking motion!
+      const peck = Math.pow(Math.max(0, Math.sin(t * 5.2)), 3);
+      peckRef.current.rotation.z = -peck * 0.52;
+    }
+  });
+
+  return (
+    <group scale={0.78}>
+      {/* Pivot at feet so entire upper body & head peck smoothly */}
+      <group ref={peckRef} position={[0, 0.14, 0]}>
+        {/* Plump Feathered Body */}
+        <mesh castShadow receiveShadow position={[0, 0.14, 0]} scale={[1.18, 0.95, 0.88]}>
+          <sphereGeometry args={[0.17, 18, 16]} />
+          <meshStandardMaterial color="#f5e3c3" roughness={0.62} />
+        </mesh>
+        {/* Warm Golden Wing Feathers */}
+        <mesh castShadow position={[0, 0.14, 0.14]} scale={[0.8, 0.55, 0.25]}>
+          <sphereGeometry args={[0.15, 12, 10]} />
+          <meshStandardMaterial color="#df9548" roughness={0.65} />
+        </mesh>
+        <mesh castShadow position={[0, 0.14, -0.14]} scale={[0.8, 0.55, 0.25]}>
+          <sphereGeometry args={[0.15, 12, 10]} />
+          <meshStandardMaterial color="#df9548" roughness={0.65} />
+        </mesh>
+        {/* Tail Plume */}
+        <mesh castShadow position={[-0.19, 0.24, 0]} rotation={[0, 0, 0.55]} scale={[0.8, 1.1, 0.45]}>
+          <coneGeometry args={[0.09, 0.18, 10]} />
+          <meshStandardMaterial color="#c97932" roughness={0.68} />
+        </mesh>
+        {/* Head */}
+        <mesh castShadow position={[0.16, 0.28, 0]}>
+          <sphereGeometry args={[0.095, 16, 14]} />
+          <meshStandardMaterial color="#f8ebd4" roughness={0.6} />
+        </mesh>
+        {/* Bright Red Comb */}
+        <mesh castShadow position={[0.16, 0.38, 0]} scale={[1.3, 0.85, 0.35]}>
+          <sphereGeometry args={[0.052, 12, 10]} />
+          <meshPhysicalMaterial color="#dc2626" roughness={0.35} clearcoat={0.5} />
+        </mesh>
+        {/* Red Wattle */}
+        <mesh position={[0.22, 0.21, 0]}>
+          <sphereGeometry args={[0.028, 10, 10]} />
+          <meshPhysicalMaterial color="#dc2626" roughness={0.35} />
+        </mesh>
+        {/* Golden Beak */}
+        <mesh position={[0.265, 0.27, 0]} rotation={[0, 0, -Math.PI / 2]}>
+          <coneGeometry args={[0.032, 0.08, 10]} />
+          <meshStandardMaterial color="#f59e0b" roughness={0.35} />
+        </mesh>
+        {/* Eyes */}
+        <mesh position={[0.2, 0.3, 0.068]}>
+          <sphereGeometry args={[0.016, 8, 8]} />
+          <meshBasicMaterial color="#111417" />
+        </mesh>
+        <mesh position={[0.2, 0.3, -0.068]}>
+          <sphereGeometry args={[0.016, 8, 8]} />
+          <meshBasicMaterial color="#111417" />
+        </mesh>
+      </group>
+
+      {/* Orange Legs */}
+      <mesh position={[0.02, 0.07, 0.05]}>
+        <cylinderGeometry args={[0.016, 0.016, 0.14, 8]} />
+        <meshStandardMaterial color="#ea8c1e" roughness={0.5} />
+      </mesh>
+      <mesh position={[0.02, 0.07, -0.05]}>
+        <cylinderGeometry args={[0.016, 0.016, 0.14, 8]} />
+        <meshStandardMaterial color="#ea8c1e" roughness={0.5} />
+      </mesh>
+    </group>
+  );
+}
+
+function Fish3D() {
+  const swimRef = useRef<THREE.Group>(null);
+  const tailRef = useRef<THREE.Mesh>(null);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    if (swimRef.current) {
+      // Smooth swimming glide & gentle roll above the aquaculture water pool
+      swimRef.current.position.y = 0.22 + Math.sin(t * 2.6) * 0.045;
+      swimRef.current.position.x = Math.sin(t * 1.4) * 0.06;
+      swimRef.current.rotation.y = Math.cos(t * 1.4) * 0.22;
+    }
+    if (tailRef.current) {
+      // Rapid realistic tail-fin wag
+      tailRef.current.rotation.y = Math.sin(t * 11) * 0.42;
+    }
+  });
+
+  return (
+    <group>
+      {/* Translucent Crystal-Blue Aquaculture Water Pool */}
+      <mesh receiveShadow position={[0, 0.05, 0]}>
+        <cylinderGeometry args={[0.36, 0.39, 0.09, 32]} />
+        <meshPhysicalMaterial
+          color="#38bdf8"
+          transparent
+          opacity={0.52}
+          roughness={0.06}
+          clearcoat={1}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {/* Glossy Wet Aquaculture Fish */}
+      <group ref={swimRef} position={[0, 0.22, 0]} scale={0.85}>
+        {/* Sleek Metallic Coral-Gold Body */}
+        <mesh castShadow receiveShadow scale={[1.55, 0.85, 0.52]}>
+          <sphereGeometry args={[0.15, 20, 16]} />
+          <meshPhysicalMaterial
+            color="#ff7838"
+            metalness={0.3}
+            roughness={0.14}
+            clearcoat={1}
+            clearcoatRoughness={0.06}
+          />
+        </mesh>
+        {/* Iridescent Silver Belly Accent */}
+        <mesh position={[0.02, -0.04, 0]} scale={[1.25, 0.45, 0.48]}>
+          <sphereGeometry args={[0.13, 16, 12]} />
+          <meshPhysicalMaterial color="#eef6ff" metalness={0.55} roughness={0.16} clearcoat={1} />
+        </mesh>
+        {/* Dorsal Fin */}
+        <mesh position={[-0.02, 0.13, 0]} rotation={[0, 0, 0.35]} scale={[1.1, 0.9, 0.22]}>
+          <coneGeometry args={[0.065, 0.11, 8]} />
+          <meshPhysicalMaterial color="#ff5719" roughness={0.2} clearcoat={1} />
+        </mesh>
+        {/* Wagging Tail Fin */}
+        <mesh
+          ref={tailRef}
+          position={[-0.24, 0, 0]}
+          rotation={[0, 0, -Math.PI / 2]}
+          scale={[1, 1.1, 0.22]}
+        >
+          <coneGeometry args={[0.11, 0.14, 10]} />
+          <meshPhysicalMaterial color="#ff5719" roughness={0.18} clearcoat={1} />
+        </mesh>
+        {/* Glossy Eyes */}
+        <mesh position={[0.16, 0.03, 0.055]}>
+          <sphereGeometry args={[0.022, 10, 10]} />
+          <meshBasicMaterial color="#0b1015" />
+        </mesh>
+        <mesh position={[0.16, 0.03, -0.055]}>
+          <sphereGeometry args={[0.022, 10, 10]} />
+          <meshBasicMaterial color="#0b1015" />
+        </mesh>
+      </group>
+    </group>
+  );
+}
 
 function AnimalNutritionScene() {
   const bowlGeom = useMemo(() => {
     const pts = [
       [0.001, 0],
-      [0.6, 0],
-      [0.86, 0.36],
-      [0.8, 0.38],
-      [0.56, 0.07],
-      [0.001, 0.07],
+      [0.34, 0],
+      [0.46, 0.2],
+      [0.42, 0.22],
+      [0.31, 0.05],
+      [0.001, 0.05],
     ].map(([x, y]) => new THREE.Vector2(x, y));
-    return new THREE.LatheGeometry(pts, 72);
+    return new THREE.LatheGeometry(pts, 48);
   }, []);
   useEffect(() => () => bowlGeom.dispose(), [bowlGeom]);
 
   const pile = useMemo(() => {
     const r = seeded(9031);
-    return Array.from({ length: 34 }).map(() => {
+    return Array.from({ length: 22 }).map(() => {
       const a = r() * Math.PI * 2;
-      const rad = Math.sqrt(r()) * 0.58;
+      const rad = Math.sqrt(r()) * 0.3;
       return {
-        p: [Math.cos(a) * rad, 0.12 + (0.62 - rad) * 0.38 + r() * 0.05, Math.sin(a) * rad] as [
+        p: [Math.cos(a) * rad, 0.08 + (0.34 - rad) * 0.3 + r() * 0.03, Math.sin(a) * rad] as [
           number,
           number,
           number
@@ -476,61 +827,80 @@ function AnimalNutritionScene() {
     });
   }, []);
 
-  const falling = useRef<THREE.Group>(null);
-  const fallData = useMemo(() => {
-    const r = seeded(771);
-    return Array.from({ length: 8 }).map(() => ({
-      x: (r() - 0.5) * 0.6,
-      z: (r() - 0.5) * 0.5,
-      o: r(),
-    }));
-  }, []);
-
+  const sparks = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
-    falling.current?.children.forEach((c, i) => {
-      const d = fallData[i];
-      if (!d) return;
-      const p = (t * 0.55 + d.o) % 1;
-      c.position.set(d.x, 2.0 - p * 1.65, d.z);
-      c.rotation.set(t * 3 + i, t * 2, 0);
+    sparks.current?.children.forEach((c, i) => {
+      const p = (t * 0.38 + i / 8) % 1;
+      const ang = i * ((Math.PI * 2) / 8) + t * 0.5;
+      const rad = 0.22 + p * 0.65;
+      c.position.set(Math.cos(ang) * rad, 0.18 + p * 0.75, Math.sin(ang) * rad);
+      const s = Math.sin(p * Math.PI) * 0.038;
+      c.scale.set(s, s, s);
     });
   });
 
   return (
-    <group position={[0, -0.9, 0]}>
-      <Spin speed={0.3}>
-        {/* Polished steel feed bowl */}
-        <mesh castShadow receiveShadow geometry={bowlGeom}>
+    <group position={[0, -0.86, 0]}>
+      <Spin speed={0.34}>
+        {/* Lush Circular Pasture Turntable Island */}
+        <mesh receiveShadow position={[0, -0.04, 0]}>
+          <cylinderGeometry args={[1.32, 1.38, 0.09, 56]} />
+          <meshStandardMaterial color="#3c6e22" roughness={0.92} />
+        </mesh>
+
+        {/* Central Polished Steel MnO Trace-Mineral Feed Bowl */}
+        <mesh castShadow receiveShadow geometry={bowlGeom} position={[0, 0.01, 0]}>
           <meshPhysicalMaterial
-            color="#c9d2d9"
+            color="#cfd8df"
             metalness={0.9}
-            roughness={0.22}
-            clearcoat={0.6}
+            roughness={0.2}
+            clearcoat={0.7}
             side={THREE.DoubleSide}
           />
         </mesh>
-        {/* Feed premix pellets pile */}
+
+        {/* Roasted MnO Feed Premix Pellets */}
         {pile.map((pl, i) => (
-          <mesh castShadow receiveShadow key={i} position={pl.p} rotation={pl.rot}>
-            <cylinderGeometry args={[0.045, 0.045, 0.1, 10]} />
+          <mesh castShadow key={i} position={pl.p} rotation={pl.rot}>
+            <cylinderGeometry args={[0.028, 0.028, 0.065, 8]} />
             <meshStandardMaterial
-              color={i % 4 === 0 ? "#6b4a2e" : "#8d5c33"}
+              color={i % 3 === 0 ? "#6b4a2e" : "#8d5c33"}
               roughness={0.85}
             />
           </mesh>
         ))}
-      </Spin>
 
-      {/* Falling pellets */}
-      <group ref={falling}>
-        {fallData.map((_, i) => (
-          <mesh castShadow receiveShadow key={i}>
-            <cylinderGeometry args={[0.045, 0.045, 0.1, 10]} />
-            <meshStandardMaterial color="#8d5c33" roughness={0.85} />
-          </mesh>
-        ))}
-      </group>
+        {/* 1. COW (Back-Left, facing center feed bowl) */}
+        <group position={[-0.76, 0.01, -0.34]} rotation={[0, -0.42, 0]}>
+          <Cow3D />
+        </group>
+
+        {/* 2. SHEEP (Back-Right, facing center feed bowl) */}
+        <group position={[0.76, 0.01, -0.34]} rotation={[0, Math.PI + 0.42, 0]}>
+          <Sheep3D />
+        </group>
+
+        {/* 3. HEN (Front-Left, pecking toward feed grains) */}
+        <group position={[-0.58, 0.01, 0.62]} rotation={[0, 0.72, 0]}>
+          <Hen3D />
+        </group>
+
+        {/* 4. FISH (Front-Right, swimming in translucent aquaculture pond) */}
+        <group position={[0.58, 0.01, 0.58]} rotation={[0, -2.35, 0]}>
+          <Fish3D />
+        </group>
+
+        {/* Glowing Bioavailable Nutrient Particles radiating to all 4 animals */}
+        <group ref={sparks}>
+          {Array.from({ length: 8 }).map((_, i) => (
+            <mesh key={i}>
+              <sphereGeometry args={[1, 10, 10]} />
+              <meshBasicMaterial color={LIME} toneMapped={false} />
+            </mesh>
+          ))}
+        </group>
+      </Spin>
     </group>
   );
 }
