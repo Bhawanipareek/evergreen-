@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-jakarta: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-geist: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bg-primary: #fdfcfb;
   --bg-sage: #ecf3e3;
   --bg-dark: #181c1f;
