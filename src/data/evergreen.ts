@@ -150,6 +150,7 @@ export interface ApplicationItem {
   id: string;
   title: string;
   image: string;
+  video: string;
   fallbackImage: string;
   accentFrom: string;
   accentTo: string;
@@ -160,6 +161,7 @@ export const APPLICATIONS: ApplicationItem[] = [
     id: "battery",
     title: "Battery Industry",
     image: assetPath("/images/app_battery.jpg"),
+    video: assetPath("/videos/app_battery.mp4"),
     fallbackImage: assetPath("/frames/bento_powder_dish.jpg"),
     accentFrom: "#233219",
     accentTo: "#4f702b",
@@ -168,6 +170,7 @@ export const APPLICATIONS: ApplicationItem[] = [
     id: "glass-ceramics",
     title: "Glass & Ceramic Industry",
     image: assetPath("/images/app_glass.jpg"),
+    video: assetPath("/videos/app_glass.mp4"),
     fallbackImage: assetPath("/frames/bento_fleet_loading.jpg"),
     accentFrom: "#3c210d",
     accentTo: "#8a4c1b",
@@ -176,6 +179,7 @@ export const APPLICATIONS: ApplicationItem[] = [
     id: "optimizing-health",
     title: "Optimizing Health",
     image: assetPath("/images/app_health.jpg"),
+    video: assetPath("/videos/app_health.mp4"),
     fallbackImage: assetPath("/frames/bento_hero_ore.jpg"),
     accentFrom: "#382430",
     accentTo: "#73465f",
@@ -184,6 +188,7 @@ export const APPLICATIONS: ApplicationItem[] = [
     id: "agriculture",
     title: "Agriculture & Fertilizers",
     image: assetPath("/images/app_agriculture.webp"),
+    video: assetPath("/videos/app_agriculture.mp4"),
     fallbackImage: assetPath("/frames/bento_mine_aerial.jpg"),
     accentFrom: "#1e3522",
     accentTo: "#467549",
@@ -192,6 +197,7 @@ export const APPLICATIONS: ApplicationItem[] = [
     id: "animal-nutrition",
     title: "Animal Nutrition",
     image: assetPath("/images/app_animal_nutrition.webp"),
+    video: assetPath("/videos/app_animal_nutrition.mp4"),
     fallbackImage: assetPath("/frames/bento_powder_dish.jpg"),
     accentFrom: "#33291c",
     accentTo: "#6e5539",
@@ -200,6 +206,7 @@ export const APPLICATIONS: ApplicationItem[] = [
     id: "water-treatment",
     title: "Water Treatment",
     image: assetPath("/images/blog_water.jpg"),
+    video: assetPath("/videos/app_water.mp4"),
     fallbackImage: assetPath("/frames/bento_crushing_milling.jpg"),
     accentFrom: "#152b38",
     accentTo: "#2d5d75",
@@ -208,6 +215,7 @@ export const APPLICATIONS: ApplicationItem[] = [
     id: "steel-ferroalloys",
     title: "Steel & Ferroalloys",
     image: assetPath("/images/app_steel.webp"),
+    video: assetPath("/videos/app_steel.mp4"),
     fallbackImage: assetPath("/frames/bento_pit_descent.jpg"),
     accentFrom: "#23262b",
     accentTo: "#4b525c",

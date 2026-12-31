@@ -297,6 +297,7 @@ export default function EvergreenMineralsPage() {
                       accentFrom={app.accentFrom}
                       accentTo={app.accentTo}
                       fallbackImage={app.image}
+                      videoSrc={app.video}
                     />
                   </div>
                   <h3 className="font-heading mt-4 text-center text-base font-semibold leading-snug text-[#14181B] sm:text-[17px]">
