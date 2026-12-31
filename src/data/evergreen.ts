@@ -183,7 +183,7 @@ export const APPLICATIONS: ApplicationItem[] = [
   {
     id: "agriculture",
     title: "Agriculture & Fertilizers",
-    image: assetPath("/frames/bento_mine_aerial.jpg"),
+    image: assetPath("/images/app_agriculture.webp"),
     fallbackImage: assetPath("/frames/bento_mine_aerial.jpg"),
     accentFrom: "#1e3522",
     accentTo: "#467549",
@@ -191,7 +191,7 @@ export const APPLICATIONS: ApplicationItem[] = [
   {
     id: "animal-nutrition",
     title: "Animal Nutrition",
-    image: assetPath("/frames/bento_powder_dish.jpg"),
+    image: assetPath("/images/app_animal_nutrition.webp"),
     fallbackImage: assetPath("/frames/bento_powder_dish.jpg"),
     accentFrom: "#33291c",
     accentTo: "#6e5539",
@@ -207,7 +207,7 @@ export const APPLICATIONS: ApplicationItem[] = [
   {
     id: "steel-ferroalloys",
     title: "Steel & Ferroalloys",
-    image: assetPath("/frames/bento_fleet_loading.jpg"),
+    image: assetPath("/images/app_steel.webp"),
     fallbackImage: assetPath("/frames/bento_pit_descent.jpg"),
     accentFrom: "#23262b",
     accentTo: "#4b525c",
