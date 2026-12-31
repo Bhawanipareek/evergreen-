@@ -12,9 +12,9 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
       <section
         className={`${
           darkBand ? "bg-[#0B0E11]" : "bg-[#EAF2E0]"
-        } px-6 py-10 sm:px-10 sm:py-12`}
+        } px-6 py-10 sm:px-8 sm:py-12`}
       >
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[1280px]">
           <a
             href="tel:+919373162747"
             className={`group flex flex-col items-center justify-center rounded-[4px] px-6 py-10 text-center text-white transition-colors sm:py-12 ${
@@ -26,7 +26,7 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
             <span className="font-heading text-2xl font-medium tracking-tight sm:text-[28px]">
               Call Us
             </span>
-            <span className="mt-1.5 text-xs font-medium tracking-wide text-white/65 group-hover:text-[#84D00B]">
+            <span className="mt-2 text-xs font-medium tracking-wide text-white/65 group-hover:text-[#84D00B]">
               +91-9373162747 · +91-8007325000 (Nagpur Commercial Desk)
             </span>
           </a>
@@ -35,11 +35,11 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
 
       {/* Complete Dark Charcoal Industrial Footer */}
       <footer className="bg-[#181B1F] pt-16 pb-10 text-white/80">
-        <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-8">
           <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-12">
             {/* Col 1: Brand & Certified Credentials */}
             <div className="lg:col-span-4">
-              <Link href="/" className="inline-flex items-center gap-2.5">
+              <Link href="/" className="inline-flex items-center gap-2">
                 <span className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#84D00B] font-heading text-xs font-bold text-[#14181B]">
                   Mn
                 </span>
@@ -54,7 +54,7 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
                 granules, and liquid mineral solutions.
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-6 flex flex-wrap gap-2">
                 {CERTIFICATIONS.map((c) => (
                   <span
                     key={c.code}
@@ -71,7 +71,7 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
               <h3 className="font-heading text-xs font-semibold tracking-[0.16em] text-white uppercase">
                 Navigation
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs text-white/65 sm:text-[13px]">
+              <ul className="mt-4 space-y-2 text-xs text-white/65 sm:text-[13px]">
                 <li>
                   <Link href="/about" className="transition-colors hover:text-[#84D00B]">
                     About Us
@@ -115,7 +115,7 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
               <h3 className="font-heading text-xs font-semibold tracking-[0.16em] text-white uppercase">
                 Manganese Range
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs text-white/65 sm:text-[13px]">
+              <ul className="mt-4 space-y-2 text-xs text-white/65 sm:text-[13px]">
                 {PRODUCT_PAGES.map((p) => (
                   <li key={p.slug}>
                     <Link
@@ -134,8 +134,8 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
               <h3 className="font-heading text-xs font-semibold tracking-[0.16em] text-white uppercase">
                 Contact &amp; Works
               </h3>
-              <ul className="mt-4 space-y-3 text-xs leading-relaxed text-white/65">
-                <li className="flex items-start gap-2.5">
+              <ul className="mt-4 space-y-4 text-xs leading-relaxed text-white/65">
+                <li className="flex items-start gap-2">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#84D00B]" />
                   <span>{CONTACT_INFO.headOffice}</span>
                 </li>
@@ -144,7 +144,7 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
                     <strong className="text-white/80">{w.name}:</strong> {w.address}
                   </li>
                 ))}
-                <li className="flex items-center gap-2.5 pt-1">
+                <li className="flex items-center gap-2 pt-1">
                   <Phone className="h-3.5 w-3.5 shrink-0 text-[#84D00B]" />
                   <a
                     href="tel:+919373162747"
@@ -153,7 +153,7 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
                     +91-9373162747 / +91-8007325000
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5">
+                <li className="flex items-center gap-2">
                   <Mail className="h-3.5 w-3.5 shrink-0 text-[#84D00B]" />
                   <a
                     href="mailto:sales@evergreenpl.com"

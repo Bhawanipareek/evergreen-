@@ -47,13 +47,13 @@ export default function BlogsPage() {
         />
 
         <section className="bg-[#FDFCFB] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
-            <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
                   PUBLISHED ARTICLES
                 </p>
-                <h2 className="font-heading mt-1.5 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
+                <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
                   Knowledge From Central India&apos;s Manganese Specialists
                 </h2>
               </div>
@@ -81,12 +81,12 @@ export default function BlogsPage() {
 
             <StaggerGrid
               key={selectedCategory}
-              className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"
+              className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
             >
               {filteredPosts.map((post) => (
                 <article
                   key={post.slug}
-                  className="group flex flex-col justify-between overflow-hidden rounded-[6px] border border-black/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-lg"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[8px] border border-black/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-lg"
                 >
                   <div>
                     <Link
@@ -111,11 +111,11 @@ export default function BlogsPage() {
                         </span>
                       </div>
 
-                      <h3 className="font-heading mt-2.5 text-lg font-semibold leading-snug text-[#14181B] transition-colors group-hover:text-[#4E8500]">
+                      <h3 className="font-heading mt-2 text-lg font-semibold leading-snug text-[#14181B] transition-colors group-hover:text-[#4E8500]">
                         <Link href={`/blogs/${post.slug}`}>{post.title}</Link>
                       </h3>
 
-                      <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#4A5056] sm:text-[13px]">
+                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#4A5056] sm:text-[13px]">
                         {post.excerpt}
                       </p>
                     </div>
@@ -124,7 +124,7 @@ export default function BlogsPage() {
                   <div className="flex items-center justify-between border-t border-black/8 px-6 py-4">
                     <Link
                       href={`/blogs/${post.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14181B] transition-colors group-hover:text-[#4E8500]"
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#14181B] transition-colors group-hover:text-[#4E8500]"
                     >
                       <BookOpen className="h-3.5 w-3.5 text-[#68B000]" />
                       <span>Read More</span>

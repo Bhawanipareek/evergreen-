@@ -63,31 +63,31 @@ export default function AboutPage() {
 
         {/* Story Section */}
         <section className="bg-[#FDFCFB] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <Reveal className="lg:col-span-6">
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
                   OUR HERITAGE · EMPIRE GROUP
                 </p>
-                <h2 className="font-heading mt-2.5 text-2xl font-semibold leading-tight tracking-tight text-[#14181B] sm:text-4xl">
+                <h2 className="font-heading mt-2 text-2xl font-semibold leading-tight tracking-tight text-[#14181B] sm:text-4xl">
                   From Modest Beginnings To A Trusted Name In Manganese.
                 </h2>
-                <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#4A5056]">
+                <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#4A5056]">
                   {ABOUT_DATA.storyParagraphs.map((para) => (
                     <p key={para}>{para}</p>
                   ))}
                 </div>
-                <div className="mt-7 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap gap-3">
                   <Link
                     href="/products"
-                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-5 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
+                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
                   >
                     <span>Explore Products</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link
                     href="/certificates"
-                    className="inline-flex items-center gap-2 rounded-[4px] border border-black/15 bg-white px-5 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:border-black"
+                    className="inline-flex items-center gap-2 rounded-[4px] border border-black/15 bg-white px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:border-black"
                   >
                     <ShieldCheck className="h-3.5 w-3.5 text-[#68B000]" />
                     <span>View Certifications</span>
@@ -97,21 +97,21 @@ export default function AboutPage() {
 
               <Reveal delay={0.12} className="lg:col-span-6">
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="col-span-2 overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
+                  <div className="col-span-2 overflow-hidden rounded-[8px] border border-black/8 bg-[#181B1F]">
                     <img loading="lazy" decoding="async"
                       src={assetPath("/images/bento_kiln.jpg")}
                       alt="Evergreen 50MT Rotary Kiln"
                       className="h-56 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-64"
                     />
                   </div>
-                  <div className="overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
+                  <div className="overflow-hidden rounded-[8px] border border-black/8 bg-[#181B1F]">
                     <img loading="lazy" decoding="async"
                       src={assetPath("/frames/bento_mine_aerial.jpg")}
                       alt="Manganese Mine Extraction"
                       className="h-40 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-44"
                     />
                   </div>
-                  <div className="overflow-hidden rounded-[6px] border border-black/8 bg-[#181B1F]">
+                  <div className="overflow-hidden rounded-[8px] border border-black/8 bg-[#181B1F]">
                     <img loading="lazy" decoding="async"
                       src={assetPath("/frames/bento_powder_dish.jpg")}
                       alt="Refined Manganese Powder"
@@ -132,12 +132,12 @@ export default function AboutPage() {
         ===================================================================== */}
 
         {/* Leadership Team — Staggered 3-Card Editorial Showcase (Night Mode) */}
-        <section className="relative overflow-hidden bg-[#0B0E11] py-20 text-white sm:py-28">
+        <section className="relative overflow-hidden bg-[#0B0E11] py-20 text-white sm:py-24">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[620px] -translate-x-1/2 rounded-full bg-[#84D00B]/[0.08] blur-[120px]"
           />
-          <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-10">
+          <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8">
             {/* Centered Editorial Header matching reference */}
             <Reveal className="mx-auto max-w-2xl text-center">
               <p className="text-[11px] font-bold tracking-[0.24em] text-[#84D00B] uppercase">
@@ -146,18 +146,18 @@ export default function AboutPage() {
               <h2 className="font-heading mt-3 text-3xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl">
                 Meet Our Leadership Team.
               </h2>
-              <p className="mt-3.5 text-sm leading-relaxed text-white/68 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-white/68 sm:text-base">
                 Guided by visionaries driving manganese excellence since 1992.
               </p>
             </Reveal>
 
             {/* Staggered 3-Card Grid (Center card stepped down just like reference) */}
-            <StaggerGrid className="mt-14 grid grid-cols-1 items-start gap-7 md:grid-cols-3 lg:gap-9">
+            <StaggerGrid className="mt-16 grid grid-cols-1 items-start gap-8 md:grid-cols-3 lg:gap-8">
               {ABOUT_DATA.leadership.map((leader, idx) => (
                 <article
                   key={leader.name}
-                  className={`group overflow-hidden rounded-[14px] border border-white/10 bg-[#12171D] shadow-xl shadow-black/35 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#84D00B]/55 hover:shadow-[0_18px_48px_rgba(132,208,11,0.12)] ${
-                    idx === 1 ? "md:mt-14" : ""
+                  className={`group overflow-hidden rounded-[8px] border border-white/10 bg-[#12171D] shadow-xl shadow-black/35 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#84D00B]/55 hover:shadow-[0_18px_48px_rgba(132,208,11,0.12)] ${
+                    idx === 1 ? "md:mt-16" : ""
                   }`}
                 >
                   {/* Upper Studio Portrait Stage */}
@@ -178,18 +178,18 @@ export default function AboutPage() {
                   </div>
 
                   {/* Signature Numbered Accent Strip (01 / 02 / 03) */}
-                  <div className="bg-[#DCE8C8] px-6 py-2.5">
+                  <div className="bg-[#DCE8C8] px-6 py-2">
                     <span className="font-heading text-xs font-bold tracking-wider text-[#14181B]">
                       {leader.number}
                     </span>
                   </div>
 
                   {/* Dark Nocturnal Info Body */}
-                  <div className="p-6 sm:p-7">
+                  <div className="p-6 sm:p-8">
                     <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                       {leader.role}
                     </h3>
-                    <p className="mt-2.5 text-xs leading-relaxed text-white/68 sm:text-[13.5px]">
+                    <p className="mt-2 text-xs leading-relaxed text-white/68 sm:text-[13.5px]">
                       {leader.bio}
                     </p>
                   </div>
@@ -205,7 +205,7 @@ export default function AboutPage() {
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#38BDF8]/[0.05] blur-[110px]"
           />
-          <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
               <Reveal className="lg:col-span-5">
                 <p className="text-[10px] font-bold tracking-[0.2em] text-[#84D00B] uppercase">
@@ -224,16 +224,16 @@ export default function AboutPage() {
                   <p className="text-[10px] font-bold tracking-[0.2em] text-[#84D00B] uppercase">
                     NETWORK OF ASSOCIATES
                   </p>
-                  <p className="mt-1.5 text-sm text-white/68">
+                  <p className="mt-2 text-sm text-white/68">
                     Have a look at our network of associates, each dedicated to excellence,
                     driving innovation and progress.
                   </p>
                 </Reveal>
-                <StaggerGrid className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <StaggerGrid className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {ABOUT_DATA.associates.map((assoc, idx) => (
                     <div
                       key={assoc.name}
-                      className="flex items-start gap-3.5 rounded-[6px] border border-white/10 bg-[#141A21]/90 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#84D00B]/50 hover:shadow-[0_8px_30px_rgba(132,208,11,0.07)]"
+                      className="flex items-start gap-4 rounded-[8px] border border-white/10 bg-[#141A21]/90 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#84D00B]/50 hover:shadow-[0_8px_30px_rgba(132,208,11,0.07)]"
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border border-[#84D00B]/25 bg-[#84D00B]/12 text-[#84D00B]">
                         {idx < 3 ? (
@@ -260,7 +260,7 @@ export default function AboutPage() {
 
         {/* Vision, Mission & Infrastructure (Deep Night) */}
         <section className="relative overflow-hidden border-t border-white/[0.06] bg-[#0B0E11] py-16 text-white sm:py-24">
-          <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <Reveal className="max-w-2xl">
               <p className="text-[10px] font-bold tracking-[0.2em] text-[#84D00B] uppercase">
                 DIRECTION &amp; CAPABILITY
@@ -271,38 +271,38 @@ export default function AboutPage() {
             </Reveal>
 
             <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="rounded-[6px] border border-white/10 bg-gradient-to-b from-[#141A21] to-[#10141A] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 sm:p-7">
+              <div className="rounded-[8px] border border-white/10 bg-gradient-to-b from-[#141A21] to-[#10141A] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 sm:p-8">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#84D00B]/15 text-[#84D00B]">
                   <Compass className="h-5 w-5" />
                 </span>
                 <h3 className="font-heading mt-4 text-lg font-semibold text-white">
                   Our Vision
                 </h3>
-                <p className="mt-2.5 text-xs leading-relaxed text-white/70 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-white/70 sm:text-sm">
                   {ABOUT_DATA.vision}
                 </p>
               </div>
 
-              <div className="rounded-[6px] border border-white/10 bg-gradient-to-b from-[#141A21] to-[#10141A] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 sm:p-7">
+              <div className="rounded-[8px] border border-white/10 bg-gradient-to-b from-[#141A21] to-[#10141A] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 sm:p-8">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#84D00B]/15 text-[#84D00B]">
                   <Target className="h-5 w-5" />
                 </span>
                 <h3 className="font-heading mt-4 text-lg font-semibold text-white">
                   Our Mission
                 </h3>
-                <p className="mt-2.5 text-xs leading-relaxed text-white/70 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-white/70 sm:text-sm">
                   {ABOUT_DATA.mission}
                 </p>
               </div>
 
-              <div className="rounded-[6px] border border-white/10 bg-gradient-to-b from-[#141A21] to-[#10141A] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 sm:p-7">
+              <div className="rounded-[8px] border border-white/10 bg-gradient-to-b from-[#141A21] to-[#10141A] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 sm:p-8">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#84D00B]/15 text-[#84D00B]">
                   <Factory className="h-5 w-5" />
                 </span>
                 <h3 className="font-heading mt-4 text-lg font-semibold text-white">
                   State-of-the-Art Infrastructure
                 </h3>
-                <p className="mt-2.5 text-xs leading-relaxed text-white/70 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-white/70 sm:text-sm">
                   {ABOUT_DATA.infrastructure}
                 </p>
               </div>
@@ -316,7 +316,7 @@ export default function AboutPage() {
             aria-hidden="true"
             className="pointer-events-none absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#84D00B]/[0.06] blur-[120px]"
           />
-          <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8">
             <Reveal className="max-w-xl">
               <p className="text-[10px] font-bold tracking-[0.2em] text-[#84D00B] uppercase">
                 OUR VALUES
@@ -332,15 +332,15 @@ export default function AboutPage() {
                 return (
                   <div
                     key={val.title}
-                    className="rounded-[6px] border border-white/10 bg-[#151B22]/90 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 hover:shadow-[0_12px_36px_rgba(132,208,11,0.08)] sm:p-7"
+                    className="rounded-[8px] border border-white/10 bg-[#151B22]/90 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B]/50 hover:shadow-[0_12px_36px_rgba(132,208,11,0.08)] sm:p-8"
                   >
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-[6px] border border-[#84D00B]/25 bg-[#84D00B]/12 text-[#84D00B]">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-[#84D00B]/25 bg-[#84D00B]/12 text-[#84D00B]">
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="font-heading mt-4 text-lg font-semibold text-white">
                       {val.title}
                     </h3>
-                    <p className="mt-2.5 text-xs leading-relaxed text-white/68 sm:text-sm">
+                    <p className="mt-2 text-xs leading-relaxed text-white/68 sm:text-sm">
                       {val.description}
                     </p>
                   </div>

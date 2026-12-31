@@ -34,7 +34,7 @@ export default function PoliciesPage() {
         />
 
         <section className="bg-[#FDFCFB] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
@@ -46,7 +46,7 @@ export default function PoliciesPage() {
               </div>
               <Link
                 href="/certificates"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-black/15 bg-white px-4 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:border-black"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-black/15 bg-white px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:border-black"
               >
                 <ShieldCheck className="h-4 w-4 text-[#68B000]" />
                 <span>View All 4 Certifications</span>
@@ -57,7 +57,7 @@ export default function PoliciesPage() {
               {POLICIES_DATA.pillars.map((pillar) => (
                 <article
                   key={pillar.code}
-                  className="flex flex-col justify-between rounded-[6px] border border-black/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-md sm:p-8"
+                  className="flex flex-col justify-between rounded-[8px] border border-black/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-md sm:p-8"
                 >
                   <div>
                     <div className="inline-flex items-center gap-2 rounded-[4px] bg-[#EAF2E0] px-2.5 py-1 font-mono text-[11px] font-bold text-[#4E8500]">
@@ -67,14 +67,14 @@ export default function PoliciesPage() {
                     <h3 className="font-heading mt-4 text-xl font-semibold text-[#14181B]">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#4A5056] sm:text-sm">
+                    <p className="mt-2 text-xs leading-relaxed text-[#4A5056] sm:text-sm">
                       {pillar.summary}
                     </p>
-                    <ul className="mt-5 space-y-2.5 border-t border-black/8 pt-4">
+                    <ul className="mt-6 space-y-2 border-t border-black/8 pt-4">
                       {pillar.points.map((pt) => (
                         <li
                           key={pt}
-                          className="flex items-start gap-2.5 text-xs leading-relaxed text-[#2D3339] sm:text-[13px]"
+                          className="flex items-start gap-2 text-xs leading-relaxed text-[#2D3339] sm:text-[13px]"
                         >
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#68B000]" />
                           <span>{pt}</span>
@@ -89,7 +89,7 @@ export default function PoliciesPage() {
             <Reveal delay={0.1} className="mt-10 text-center">
               <Link
                 href="/disclaimer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E8500] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#4E8500] hover:underline"
               >
                 <span>Also view our Website Disclaimer &amp; Usage Policy</span>
                 <ArrowRight className="h-3.5 w-3.5" />

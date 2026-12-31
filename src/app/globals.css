@@ -14,6 +14,14 @@
   --accent-lime-text: #5b9300;
   --mineral-bronze: #6e4f3a;
   --border-subtle: rgba(20, 24, 27, 0.1);
+  /* 8pt Grid System Tokens */
+  --grid-unit: 8px;
+  --container-max: 1280px;
+  --gutter-mobile: 16px;
+  --gutter-desktop: 32px;
+  --section-y-mobile: 64px;
+  --section-y-desktop: 96px;
+  --radius-card: 8px;
 }
 
 html {

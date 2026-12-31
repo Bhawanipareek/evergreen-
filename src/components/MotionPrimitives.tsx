@@ -190,10 +190,10 @@ export function PageHero({
         className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#84D00B]/12 blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-10">
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8">
         <Link
           href={backHref}
-          className="hero-stagger inline-flex items-center gap-1.5 text-xs font-medium text-white/70 transition-colors hover:text-[#84D00B]"
+          className="hero-stagger inline-flex items-center gap-2 text-xs font-medium text-white/70 transition-colors hover:text-[#84D00B]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>{backLabel}</span>
@@ -204,7 +204,7 @@ export function PageHero({
             <p className="hero-stagger text-[10px] font-bold tracking-[0.18em] text-[#84D00B] uppercase sm:text-[11px]">
               {eyebrow}
             </p>
-            <h1 className="hero-stagger font-heading mt-2.5 text-3xl font-semibold leading-[1.14] tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="hero-stagger font-heading mt-2 text-3xl font-semibold leading-[1.14] tracking-tight sm:text-4xl lg:text-5xl">
               {title}
             </h1>
           </div>
@@ -245,10 +245,10 @@ export function GetInTouchCTA({
 }: GetInTouchCTAProps) {
   return (
     <section className={dark ? "bg-[#0B0E11] py-16 sm:py-20" : "bg-[#EAF2E0] py-16 sm:py-20"}>
-      <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
         <Reveal>
           <div
-            className={`relative overflow-hidden rounded-[6px] px-6 py-12 text-white sm:px-12 sm:py-16 ${
+            className={`relative overflow-hidden rounded-[8px] px-6 py-12 text-white sm:px-12 sm:py-16 ${
               dark
                 ? "border border-white/10 bg-gradient-to-br from-[#12171D] via-[#10161B] to-[#0D1410]"
                 : "bg-[#181B1F]"
@@ -273,14 +273,14 @@ export function GetInTouchCTA({
               <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-5 py-3 text-xs font-semibold text-[#14181B] transition-all hover:-translate-y-0.5 hover:bg-[#75B908]"
+                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-4 py-3 text-xs font-semibold text-[#14181B] transition-all hover:-translate-y-0.5 hover:bg-[#75B908]"
                 >
                   <span>{primaryLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href={secondaryHref}
-                  className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 bg-white/5 px-5 py-3 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#84D00B] hover:text-[#84D00B]"
+                  className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 bg-white/5 px-4 py-3 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#84D00B] hover:text-[#84D00B]"
                 >
                   <span>{secondaryLabel}</span>
                 </Link>

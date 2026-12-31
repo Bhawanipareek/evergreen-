@@ -63,14 +63,14 @@ export default function GalleryPage() {
         />
 
         <section className="bg-[#FDFCFB] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             {/* Filter Controls */}
-            <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
                   OPERATIONAL SHOWCASE
                 </p>
-                <h2 className="font-heading mt-1.5 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
+                <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
                   Mine-To-Product Visual Archive
                 </h2>
               </div>
@@ -102,14 +102,14 @@ export default function GalleryPage() {
             {/* Responsive 4-col Grid matching evergreenpl.com */}
             <StaggerGrid
               key={activeCat}
-              className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+              className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
             >
               {filtered.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="group flex flex-col overflow-hidden rounded-[6px] border border-black/10 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-md"
+                  className="group flex flex-col overflow-hidden rounded-[8px] border border-black/10 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-md"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#181B1F]">
                     <img loading="lazy" decoding="async"
@@ -133,7 +133,7 @@ export default function GalleryPage() {
                     <h3 className="font-heading mt-1 text-sm font-semibold leading-snug text-[#14181B]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4A5056]">
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4A5056]">
                       {item.description}
                     </p>
                   </div>
@@ -153,7 +153,7 @@ export default function GalleryPage() {
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="animate-step-enter relative w-full max-w-4xl overflow-hidden rounded-[6px] bg-[#181B1F] text-white shadow-2xl"
+            className="animate-step-enter relative w-full max-w-4xl overflow-hidden rounded-[8px] bg-[#181B1F] text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -193,7 +193,7 @@ export default function GalleryPage() {
               )}
             </div>
 
-            <div className="p-5 sm:p-6">
+            <div className="p-6 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] font-bold tracking-wider text-[#84D00B] uppercase">
                   {activePhoto.category} · {activePhoto.stage}
@@ -202,10 +202,10 @@ export default function GalleryPage() {
                   {(lightboxIndex ?? 0) + 1} / {filtered.length}
                 </span>
               </div>
-              <h3 className="font-heading mt-1.5 text-lg font-semibold sm:text-xl">
+              <h3 className="font-heading mt-2 text-lg font-semibold sm:text-xl">
                 {activePhoto.title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-white/75 sm:text-sm">
+              <p className="mt-2 text-xs leading-relaxed text-white/75 sm:text-sm">
                 {activePhoto.description}
               </p>
             </div>

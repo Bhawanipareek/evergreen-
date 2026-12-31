@@ -58,15 +58,15 @@ export default function EvergreenMineralsPage() {
         {/* =====================================================================
             2. ABOUT US — Exact 1:1 Figma Sage Section & 4-Card Bento Grid
         ===================================================================== */}
-        <section id="about" className="bg-[#EAF2E0] py-20 sm:py-28">
-          <div id="certificates" className="mx-auto max-w-[1220px] px-6 sm:px-10">
+        <section id="about" className="bg-[#EAF2E0] py-20 sm:py-24">
+          <div id="certificates" className="mx-auto max-w-[1280px] px-6 sm:px-8">
             {/* Top 2-Column Editorial Row matching Figma */}
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
                 <p className="text-[10px] font-bold tracking-[0.16em] text-[#68B000] uppercase">
                   ABOUT US
                 </p>
-                <h2 className="font-heading mt-2.5 text-3xl font-semibold leading-[1.16] tracking-tight text-[#14181B] sm:text-4xl lg:text-[40px]">
+                <h2 className="font-heading mt-2 text-3xl font-semibold leading-[1.16] tracking-tight text-[#14181B] sm:text-4xl lg:text-[40px]">
                   Mineral Expertise.
                   <br />
                   Built Around
@@ -80,7 +80,7 @@ export default function EvergreenMineralsPage() {
                   Evergreen Manganese &amp; Minerals Industries Is An Indian Manufacturer
                   And Supplier Of Manganese-Based Products.
                 </p>
-                <p className="mt-3.5 max-w-xl text-xs leading-relaxed text-[#3F464C] sm:text-[13.5px]">
+                <p className="mt-4 max-w-xl text-xs leading-relaxed text-[#3F464C] sm:text-[13.5px]">
                   We Support Industrial Customers With A Product-Focused Approach, Clear
                   Communication And Close Attention To Their Commercial And Technical
                   Requirements.
@@ -89,7 +89,7 @@ export default function EvergreenMineralsPage() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Link
                     href="/projects"
-                    className="inline-flex items-center gap-2 rounded-[4px] border border-[#14181B]/30 px-5 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:border-[#14181B] hover:bg-white/50"
+                    className="inline-flex items-center gap-2 rounded-[4px] border border-[#14181B]/30 px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:border-[#14181B] hover:bg-white/50"
                   >
                     <span>More About Us</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -98,7 +98,7 @@ export default function EvergreenMineralsPage() {
                   <button
                     type="button"
                     onClick={() => setShowCertStrip((v) => !v)}
-                    className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#4A5056] underline-offset-4 hover:text-[#14181B] hover:underline"
+                    className="inline-flex items-center gap-2 px-2 py-2 text-xs font-medium text-[#4A5056] underline-offset-4 hover:text-[#14181B] hover:underline"
                   >
                     <span>
                       {showCertStrip
@@ -132,7 +132,7 @@ export default function EvergreenMineralsPage() {
             )}
 
             {/* Exact 4-Card Bento Metric Grid matching Figma */}
-            <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:grid-rows-2">
+            <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-2">
               {/* Left Tall Card: 20+ with copper/green contour wave lines */}
               <div className="group relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden rounded-[4px] bg-[#1D1611] p-8 text-center text-white lg:col-span-6 lg:row-span-2 lg:min-h-[460px]">
                 <img loading="lazy" decoding="async"
@@ -250,15 +250,15 @@ export default function EvergreenMineralsPage() {
         {/* =====================================================================
             3. INDUSTRIES & APPLICATIONS — Exact 1:1 Figma Photographic Carousel
         ===================================================================== */}
-        <section id="applications" className="bg-[#FDFCFB] py-20 sm:py-28">
-          <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+        <section id="applications" className="bg-[#FDFCFB] py-20 sm:py-24">
+          <div className="mx-auto max-w-[1280px] px-6 sm:px-8">
             {/* 2-Column Header matching Figma */}
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-6">
                 <p className="text-[10px] font-bold tracking-[0.16em] text-[#68B000] uppercase">
                   INDUSTRIES &amp; APPLICATIONS
                 </p>
-                <h2 className="font-heading mt-2.5 text-3xl font-semibold leading-[1.16] tracking-tight text-[#14181B] sm:text-4xl lg:text-[40px]">
+                <h2 className="font-heading mt-2 text-3xl font-semibold leading-[1.16] tracking-tight text-[#14181B] sm:text-4xl lg:text-[40px]">
                   Made For Demanding
                   <br />
                   Industrial Applications.
@@ -272,7 +272,7 @@ export default function EvergreenMineralsPage() {
                 </p>
                 <a
                   href="#contact"
-                  className="mt-5 inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-5 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
+                  className="mt-6 inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
                 >
                   <span>Discuss Your Application</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -281,7 +281,7 @@ export default function EvergreenMineralsPage() {
             </div>
 
             {/* 3 Square-ish Photographic Cards Row matching Figma */}
-            <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
               {visibleApplications.map((app) => (
                 <div key={app.id} className="group">
                   <div className="aspect-[4/3.65] w-full overflow-hidden rounded-[4px] bg-[#1B1F23]">
@@ -306,7 +306,7 @@ export default function EvergreenMineralsPage() {
             <div className="relative mt-8 flex items-center justify-between">
               <div className="hidden w-20 sm:block" />
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {APPLICATIONS.map((app, idx) => (
                   <button
                     key={app.id}
@@ -322,7 +322,7 @@ export default function EvergreenMineralsPage() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -352,13 +352,13 @@ export default function EvergreenMineralsPage() {
             4. BLOGS — Exact 1:1 Figma "Industry Insights & Technical Perspectives"
         ===================================================================== */}
         <section id="blogs" className="bg-[#FDFCFB] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-6 sm:px-8">
             <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.16em] text-[#68B000] uppercase">
                   BLOGS
                 </p>
-                <h2 className="font-heading mt-2.5 text-3xl font-semibold leading-[1.16] tracking-tight text-[#14181B] sm:text-4xl lg:text-[40px]">
+                <h2 className="font-heading mt-2 text-3xl font-semibold leading-[1.16] tracking-tight text-[#14181B] sm:text-4xl lg:text-[40px]">
                   Industry Insights &amp;
                   <br />
                   Technical Perspectives.
@@ -370,7 +370,7 @@ export default function EvergreenMineralsPage() {
                 onClick={() =>
                   setActiveGuideId(activeGuideId ? null : TECHNICAL_GUIDES[0].id)
                 }
-                className="inline-flex items-center gap-2 rounded-[4px] border border-black/18 bg-white px-5 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:border-[#14181B]"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-black/18 bg-white px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:border-[#14181B]"
               >
                 <span>{activeGuideId ? "Close Guide" : "View All Blogs"}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -397,7 +397,7 @@ export default function EvergreenMineralsPage() {
                     />
                   </div>
 
-                  <div className="flex items-end justify-between gap-4 p-5">
+                  <div className="flex items-end justify-between gap-4 p-6">
                     <div>
                       <span className="text-[11px] font-semibold text-[#68B000]">
                         {guide.category}
@@ -458,19 +458,19 @@ export default function EvergreenMineralsPage() {
             5. START A CONVERSATION — Stacked Form
         ===================================================================== */}
         <section id="contact" className="bg-[#FDFCFB] pt-16 pb-24 sm:pt-24 sm:pb-28">
-          <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-6 sm:px-8">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               {/* Left Column: Heading + Subtitle */}
               <div className="lg:col-span-5">
                 <p className="text-[10px] font-bold tracking-[0.16em] text-[#68B000] uppercase">
                   START A CONVERSATION
                 </p>
-                <h2 className="font-heading mt-2.5 text-3xl font-semibold leading-[1.16] tracking-tight text-[#14181B] sm:text-4xl lg:text-[40px]">
+                <h2 className="font-heading mt-2 text-3xl font-semibold leading-[1.16] tracking-tight text-[#14181B] sm:text-4xl lg:text-[40px]">
                   Let&apos;s Discuss Your
                   <br />
                   Bulk Requirements.
                 </h2>
-                <p className="mt-3.5 max-w-md text-xs leading-relaxed text-[#4A5056] sm:text-[13.5px]">
+                <p className="mt-4 max-w-md text-xs leading-relaxed text-[#4A5056] sm:text-[13.5px]">
                   Tell us the product, grade, quantity and delivery location you require.
                   Our team will respond with the relevant commercial information.
                 </p>
@@ -499,7 +499,7 @@ export default function EvergreenMineralsPage() {
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
                       placeholder="Enter your name"
-                      className="mt-1.5 w-full rounded-[4px] border border-black/15 bg-white px-4 py-3 text-xs text-[#14181B] placeholder:text-[#9AA1A8] focus:border-[#84D00B] focus:outline-none sm:text-[13px]"
+                      className="mt-2 w-full rounded-[4px] border border-black/15 bg-white px-4 py-3 text-xs text-[#14181B] placeholder:text-[#9AA1A8] focus:border-[#84D00B] focus:outline-none sm:text-[13px]"
                     />
                   </div>
 
@@ -517,7 +517,7 @@ export default function EvergreenMineralsPage() {
                       value={formEmail}
                       onChange={(e) => setFormEmail(e.target.value)}
                       placeholder="Enter your email"
-                      className="mt-1.5 w-full rounded-[4px] border border-black/15 bg-white px-4 py-3 text-xs text-[#14181B] placeholder:text-[#9AA1A8] focus:border-[#84D00B] focus:outline-none sm:text-[13px]"
+                      className="mt-2 w-full rounded-[4px] border border-black/15 bg-white px-4 py-3 text-xs text-[#14181B] placeholder:text-[#9AA1A8] focus:border-[#84D00B] focus:outline-none sm:text-[13px]"
                     />
                   </div>
 
@@ -535,7 +535,7 @@ export default function EvergreenMineralsPage() {
                       value={formPhone}
                       onChange={(e) => setFormPhone(e.target.value)}
                       placeholder="Enter your mobile number"
-                      className="mt-1.5 w-full rounded-[4px] border border-black/15 bg-white px-4 py-3 text-xs text-[#14181B] placeholder:text-[#9AA1A8] focus:border-[#84D00B] focus:outline-none sm:text-[13px]"
+                      className="mt-2 w-full rounded-[4px] border border-black/15 bg-white px-4 py-3 text-xs text-[#14181B] placeholder:text-[#9AA1A8] focus:border-[#84D00B] focus:outline-none sm:text-[13px]"
                     />
                   </div>
 
@@ -553,13 +553,13 @@ export default function EvergreenMineralsPage() {
                       value={formMessage}
                       onChange={(e) => setFormMessage(e.target.value)}
                       placeholder="Write message..."
-                      className="mt-1.5 w-full rounded-[4px] border border-black/15 bg-white px-4 py-3 text-xs text-[#14181B] placeholder:text-[#9AA1A8] focus:border-[#84D00B] focus:outline-none sm:text-[13px]"
+                      className="mt-2 w-full rounded-[4px] border border-black/15 bg-white px-4 py-3 text-xs text-[#14181B] placeholder:text-[#9AA1A8] focus:border-[#84D00B] focus:outline-none sm:text-[13px]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#84D00B] px-6 py-3.5 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908] sm:text-[13px]"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#84D00B] px-6 py-4 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908] sm:text-[13px]"
                   >
                     <span>Request a Quote</span>
                     <ArrowRight className="h-3.5 w-3.5" />

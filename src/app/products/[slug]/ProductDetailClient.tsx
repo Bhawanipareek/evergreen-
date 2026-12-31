@@ -87,7 +87,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#181B1F]/88 via-[#181B1F]/78 to-[#181B1F]" />
 
-          <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8">
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-xs text-white/65"
@@ -124,10 +124,10 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   {product.description}
                 </p>
 
-                <div className="mt-7 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap gap-3">
                   <Link
                     href={`/contact-us?product=${encodeURIComponent(product.name)}`}
-                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-5 py-3 text-xs font-semibold text-[#14181B] transition-all hover:-translate-y-0.5 hover:bg-[#75B908]"
+                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-4 py-3 text-xs font-semibold text-[#14181B] transition-all hover:-translate-y-0.5 hover:bg-[#75B908]"
                   >
                     <span>Request Quote</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -136,7 +136,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   <button
                     type="button"
                     onClick={handleDownloadBrochure}
-                    className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 bg-white/5 px-5 py-3 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#84D00B] hover:text-[#84D00B]"
+                    className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 bg-white/5 px-4 py-3 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#84D00B] hover:text-[#84D00B]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Brochure / Spec Sheet</span>
@@ -167,40 +167,40 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
 
         {/* 3-Column Spec Strip */}
         <section className="bg-[#EAF2E0] py-12 sm:py-16">
-          <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
-            <StaggerGrid className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              <div className="rounded-[6px] border border-black/8 bg-white p-6">
-                <div className="flex items-center gap-2.5 text-[#5B9300]">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <StaggerGrid className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="rounded-[8px] border border-black/8 bg-white p-6">
+                <div className="flex items-center gap-2 text-[#5B9300]">
                   <FlaskConical className="h-4 w-4" />
                   <span className="text-[11px] font-bold tracking-wider uppercase">
                     Product Grade
                   </span>
                 </div>
-                <p className="font-heading mt-2.5 text-base font-semibold text-[#14181B]">
+                <p className="font-heading mt-2 text-base font-semibold text-[#14181B]">
                   {product.grade}
                 </p>
               </div>
 
-              <div className="rounded-[6px] border border-black/8 bg-white p-6">
-                <div className="flex items-center gap-2.5 text-[#5B9300]">
+              <div className="rounded-[8px] border border-black/8 bg-white p-6">
+                <div className="flex items-center gap-2 text-[#5B9300]">
                   <Layers className="h-4 w-4" />
                   <span className="text-[11px] font-bold tracking-wider uppercase">
                     Product Form
                   </span>
                 </div>
-                <p className="font-heading mt-2.5 text-base font-semibold text-[#14181B]">
+                <p className="font-heading mt-2 text-base font-semibold text-[#14181B]">
                   {product.form}
                 </p>
               </div>
 
-              <div className="rounded-[6px] border border-black/8 bg-white p-6">
-                <div className="flex items-center gap-2.5 text-[#5B9300]">
+              <div className="rounded-[8px] border border-black/8 bg-white p-6">
+                <div className="flex items-center gap-2 text-[#5B9300]">
                   <Package className="h-4 w-4" />
                   <span className="text-[11px] font-bold tracking-wider uppercase">
                     Product Packaging
                   </span>
                 </div>
-                <p className="font-heading mt-2.5 text-base font-semibold text-[#14181B]">
+                <p className="font-heading mt-2 text-base font-semibold text-[#14181B]">
                   {product.packaging}
                 </p>
               </div>
@@ -210,7 +210,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
 
         {/* Applications & FAQs */}
         <section className="bg-[#FDFCFB] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <Reveal className="lg:col-span-6">
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
@@ -219,11 +219,11 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                 <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
                   Where {product.shortName} Delivers Peak Performance.
                 </h2>
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-6 space-y-4">
                   {product.applications.map((app) => (
                     <li
                       key={app}
-                      className="flex items-start gap-3 rounded-[6px] border border-black/8 bg-white p-4 text-sm font-medium text-[#14181B]"
+                      className="flex items-start gap-3 rounded-[8px] border border-black/8 bg-white p-4 text-sm font-medium text-[#14181B]"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#68B000]" />
                       <span>{app}</span>
@@ -240,18 +240,18 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   Procurement &amp; Technical FAQs
                 </h2>
 
-                <div className="mt-6 space-y-3">
+                <div className="mt-6 space-y-4">
                   {product.faqs.map((faq, idx) => {
                     const isOpen = openFaq === idx;
                     return (
                       <div
                         key={faq.question}
-                        className="overflow-hidden rounded-[6px] border border-black/10 bg-white"
+                        className="overflow-hidden rounded-[8px] border border-black/10 bg-white"
                       >
                         <button
                           type="button"
                           onClick={() => setOpenFaq(isOpen ? null : idx)}
-                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#14181B] transition-colors hover:bg-[#F8FAF5]"
+                          className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold text-[#14181B] transition-colors hover:bg-[#F8FAF5]"
                         >
                           <span>{faq.question}</span>
                           <ChevronDown
@@ -261,7 +261,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                           />
                         </button>
                         {isOpen && (
-                          <div className="animate-step-enter border-t border-black/8 bg-[#FDFCFB] px-5 py-4 text-xs leading-relaxed text-[#4A5056] sm:text-sm">
+                          <div className="animate-step-enter border-t border-black/8 bg-[#FDFCFB] px-4 py-4 text-xs leading-relaxed text-[#4A5056] sm:text-sm">
                             {faq.answer}
                           </div>
                         )}
@@ -270,7 +270,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   })}
                 </div>
 
-                <div className="mt-5 flex items-center gap-2 text-xs text-[#4A5056]">
+                <div className="mt-6 flex items-center gap-2 text-xs text-[#4A5056]">
                   <ShieldCheck className="h-4 w-4 text-[#68B000]" />
                   <span>
                     Certified under ISO 9001:2015, WHO-GMP, FAMI-QS &amp; NON-GMO.
@@ -283,19 +283,19 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
 
         {/* Explore More Products */}
         <section className="border-t border-black/8 bg-[#F8FAF5] py-16 sm:py-20">
-          <div className="mx-auto max-w-[1220px] px-5 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
                   EXPLORE MORE PRODUCTS
                 </p>
-                <h2 className="font-heading mt-1.5 text-2xl font-semibold tracking-tight text-[#14181B]">
+                <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight text-[#14181B]">
                   Other Manganese Compounds
                 </h2>
               </div>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E8500] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#4E8500] hover:underline"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>View All 5 Products</span>
@@ -307,7 +307,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                 <Link
                   key={item.slug}
                   href={`/products/${item.slug}`}
-                  className="group flex flex-col justify-between overflow-hidden rounded-[6px] border border-black/10 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-md"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[8px] border border-black/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#84D00B] hover:shadow-md"
                 >
                   <div>
                     <div className="flex h-36 items-center justify-center rounded-[4px] bg-[#F4F6F1] p-4">
@@ -323,11 +323,11 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                     <h3 className="font-heading mt-1 text-base font-semibold text-[#14181B]">
                       {item.name}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4A5056]">
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4A5056]">
                       {item.cardSummary}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#14181B] group-hover:text-[#4E8500]">
+                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#14181B] group-hover:text-[#4E8500]">
                     <span>View Specifications</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>

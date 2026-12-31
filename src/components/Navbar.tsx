@@ -60,15 +60,15 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 sm:px-8 sm:pt-5">
       {/* Floating frosted bar matching Figma header */}
       <div
-        className={`mx-auto max-w-[1260px] rounded-[4px] transition-all duration-300 ${
+        className={`mx-auto max-w-[1280px] rounded-[4px] transition-all duration-300 ${
           scrolledPastHero
             ? "border border-black/8 bg-white/92 text-[#14181B] shadow-[0_6px_24px_rgba(20,24,27,0.06)] backdrop-blur-md"
             : "border border-white/25 bg-white/55 text-[#14181B] backdrop-blur-md"
         }`}
       >
-        <div className="flex items-center justify-between px-5 py-3 sm:px-7">
+        <div className="flex items-center justify-between px-4 py-3 sm:px-8">
           {/* Left: Logo matching Figma */}
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <Link href="/" className="flex shrink-0 items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#14181B] font-heading text-xs font-bold text-[#84D00B]">
               Mn
             </span>
@@ -78,7 +78,7 @@ export default function Navbar() {
           </Link>
 
           {/* Center: Figma Navigation Links */}
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary Navigation">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary Navigation">
             {FIGMA_NAV_LINKS.map((item) => {
               const isActive =
                 pathname === item.href ||
@@ -102,11 +102,11 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Solid Green CTA Button matching Figma top-right button */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/contact-us"
               prefetch={true}
-              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#6AB806] px-5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#5DA304]"
+              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#6AB806] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#5DA304]"
             >
               Contact Us
             </Link>
@@ -146,7 +146,7 @@ export default function Navbar() {
               <Link
                 href="/contact-us"
                 onClick={handleNavClick}
-                className="mt-1 inline-flex items-center justify-center rounded-[4px] bg-[#6AB806] px-4 py-2.5 text-xs font-semibold text-white"
+                className="mt-1 inline-flex items-center justify-center rounded-[4px] bg-[#6AB806] px-4 py-2 text-xs font-semibold text-white"
               >
                 Contact Us
               </Link>

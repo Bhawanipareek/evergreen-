@@ -95,10 +95,10 @@ export default function ProjectsPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#181B1F]/80 via-[#181B1F]/65 to-[#181B1F]" />
 
-          <div className="relative z-10 mx-auto max-w-[1220px] px-6 sm:px-10">
+          <div className="relative z-10 mx-auto max-w-[1280px] px-6 sm:px-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70 transition-colors hover:text-[#84D00B]"
+              className="inline-flex items-center gap-2 text-xs font-medium text-white/70 transition-colors hover:text-[#84D00B]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to 3D Home Journey</span>
@@ -109,7 +109,7 @@ export default function ProjectsPage() {
                 <p className="text-[11px] font-bold tracking-[0.18em] text-[#84D00B] uppercase">
                   PROJECTS &amp; PLANT INFRASTRUCTURE
                 </p>
-                <h1 className="font-heading mt-2.5 text-3xl font-semibold leading-[1.14] tracking-tight sm:text-5xl">
+                <h1 className="font-heading mt-2 text-3xl font-semibold leading-[1.14] tracking-tight sm:text-5xl">
                   Industrial Scale Across{" "}
                   <span className="text-[#84D00B]">Manganese Processing</span> &amp; Supply.
                 </h1>
@@ -141,8 +141,8 @@ export default function ProjectsPage() {
         {/* =========================================================
             FILTERABLE INDUSTRIAL PROJECTS & DEPLOYMENTS GRID
         ========================================================= */}
-        <section className="bg-[#FDFCFB] py-20 sm:py-28">
-          <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+        <section className="bg-[#FDFCFB] py-20 sm:py-24">
+          <div className="mx-auto max-w-[1280px] px-6 sm:px-8">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
@@ -176,7 +176,7 @@ export default function ProjectsPage() {
             </div>
 
             {/* Project Cards Grid */}
-            <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
@@ -204,7 +204,7 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="p-6">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#737A80]">
+                      <div className="flex items-center gap-2 text-[11px] font-medium text-[#737A80]">
                         <MapPin className="h-3.5 w-3.5 shrink-0 text-[#68B000]" />
                         <span className="truncate">{project.location}</span>
                       </div>
@@ -213,7 +213,7 @@ export default function ProjectsPage() {
                         {project.title}
                       </h3>
 
-                      <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#4A5056]">
+                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#4A5056]">
                         {project.summary}
                       </p>
                     </div>
@@ -237,20 +237,20 @@ export default function ProjectsPage() {
             VERIFIED PRODUCT CATALOGUE MATRIX (#catalogue)
         ========================================================= */}
         <section id="catalogue" className="bg-[#EAF2E0] py-20 sm:py-24">
-          <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[1280px] px-6 sm:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
                   VERIFIED SPECIFICATIONS
                 </p>
-                <h2 className="font-heading mt-1.5 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
+                <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
                   Complete Manganese Product Range (01 – 05)
                 </h2>
               </div>
 
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-5 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
+                className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
               >
                 <span>Request Batch COA &amp; Quote</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -311,28 +311,28 @@ export default function ProjectsPage() {
         {/* =========================================================
             3D MINE-TO-PRODUCT VISUAL GALLERY (#gallery)
         ========================================================= */}
-        <section id="gallery" className="bg-[#FDFCFB] py-20 sm:py-28">
-          <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+        <section id="gallery" className="bg-[#FDFCFB] py-20 sm:py-24">
+          <div className="mx-auto max-w-[1280px] px-6 sm:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.18em] text-[#68B000] uppercase">
                   GALLERY · MINE TO PRODUCT
                 </p>
-                <h2 className="font-heading mt-1.5 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
+                <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight text-[#14181B] sm:text-3xl">
                   From Open-Cast Extraction To Refined Manganese.
                 </h2>
               </div>
 
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-black/15 px-4 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:border-black"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-black/15 px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:border-black"
               >
                 <Layers className="h-3.5 w-3.5" />
                 <span>Experience Interactive 3D Scroll</span>
               </Link>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {GALLERY_SHOTS.map((shot) => (
                 <div
                   key={shot.label}
@@ -351,7 +351,7 @@ export default function ProjectsPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="px-4 py-3.5">
+                  <div className="px-4 py-4">
                     <span className="text-[10px] font-bold tracking-wider text-[#68B000] uppercase">
                       {shot.stage}
                     </span>
@@ -378,11 +378,11 @@ export default function ProjectsPage() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#EAF2E0] px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#4E8500] uppercase">
+                <span className="inline-flex items-center gap-2 rounded-[4px] bg-[#EAF2E0] px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#4E8500] uppercase">
                   <Factory className="h-3.5 w-3.5" />
                   {selectedProject.code} · {selectedProject.category}
                 </span>
-                <h3 className="font-heading mt-2.5 text-xl font-semibold text-[#14181B] sm:text-2xl">
+                <h3 className="font-heading mt-2 text-xl font-semibold text-[#14181B] sm:text-2xl">
                   {selectedProject.title}
                 </h3>
                 <p className="mt-1 text-xs font-medium text-[#737A80]">
@@ -400,7 +400,7 @@ export default function ProjectsPage() {
               </button>
             </div>
 
-            <div className="mt-5 h-56 w-full overflow-hidden rounded-[4px] bg-[#181B1F]">
+            <div className="mt-6 h-56 w-full overflow-hidden rounded-[4px] bg-[#181B1F]">
               <img loading="lazy" decoding="async"
                 src={selectedProject.image}
                 onError={(e) => {
@@ -412,11 +412,11 @@ export default function ProjectsPage() {
               />
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-[#3D4349]">
+            <p className="mt-6 text-sm leading-relaxed text-[#3D4349]">
               {selectedProject.summary}
             </p>
 
-            <div className="mt-5 rounded-[4px] border border-black/8 bg-white p-4">
+            <div className="mt-6 rounded-[4px] border border-black/8 bg-white p-4">
               <span className="text-[10px] font-bold tracking-[0.16em] text-[#68B000] uppercase">
                 Technical &amp; Operational Highlights
               </span>
@@ -440,7 +440,7 @@ export default function ProjectsPage() {
               <Link
                 href="/#contact"
                 onClick={() => setSelectedProject(null)}
-                className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-5 py-2.5 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
+                className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-4 py-2 text-xs font-semibold text-[#14181B] transition-colors hover:bg-[#75B908]"
               >
                 <span>Enquire About This Supply Program</span>
                 <ArrowRight className="h-3.5 w-3.5" />
