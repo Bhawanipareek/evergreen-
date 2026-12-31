@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import HeroScrollCanvas from "@/components/HeroScrollCanvas";
+import dynamic from "next/dynamic";
 import {
   APPLICATIONS,
   CERTIFICATIONS,
@@ -14,6 +15,11 @@ import {
   PRODUCTS,
   TECHNICAL_GUIDES,
 } from "@/data/evergreen";
+
+const IndustryAnimation3D = dynamic(() => import("@/components/IndustryAnimations3D"), {
+  ssr: false,
+  loading: () => <div className="h-full w-full bg-[#1B1F23]" />,
+});
 
 export default function EvergreenMineralsPage() {
   const [appStartIdx, setAppStartIdx] = useState(0);
@@ -280,19 +286,17 @@ export default function EvergreenMineralsPage() {
               </div>
             </div>
 
-            {/* 3 Square-ish Photographic Cards Row matching Figma */}
+            {/* 3 Animated 3D PBR Industry Cards Row */}
             <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {visibleApplications.map((app) => (
-                <div key={app.id} className="group">
-                  <div className="aspect-[4/3.65] w-full overflow-hidden rounded-[4px] bg-[#1B1F23]">
-                    <img loading="lazy" decoding="async"
-                      src={app.image}
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = app.fallbackImage;
-                      }}
-                      alt={app.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              {visibleApplications.map((app, slotIdx) => (
+                <div key={slotIdx} className="group">
+                  <div className="aspect-[4/3.65] w-full overflow-hidden rounded-[8px] bg-[#1B1F23] shadow-lg shadow-black/15 transition-transform duration-500 group-hover:-translate-y-1">
+                    <IndustryAnimation3D
+                      id={app.id}
+                      title={app.title}
+                      accentFrom={app.accentFrom}
+                      accentTo={app.accentTo}
+                      fallbackImage={app.image}
                     />
                   </div>
                   <h3 className="font-heading mt-4 text-center text-base font-semibold leading-snug text-[#14181B] sm:text-[17px]">
