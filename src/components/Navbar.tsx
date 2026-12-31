@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { EvergreenHeaderLogo } from "@/components/EvergreenLogo";
 
 export function scrollToAnimationProducts() {
   const originEl = document.getElementById("origin");
@@ -67,14 +68,9 @@ export default function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between px-4 py-3 sm:px-8">
-          {/* Left: Logo matching Figma */}
-          <Link href="/" className="flex shrink-0 items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#14181B] font-heading text-xs font-bold text-[#84D00B]">
-              Mn
-            </span>
-            <span className="font-heading text-[15px] font-semibold tracking-tight text-[#14181B]">
-              Evergreen
-            </span>
+          {/* Left: Official Evergreen Manganese & Minerals SVG Logo */}
+          <Link href="/" className="flex shrink-0 items-center" aria-label="Evergreen Home">
+            <EvergreenHeaderLogo textColor="#14181B" accentColor="#39b54a" className="h-8 w-auto sm:h-10" />
           </Link>
 
           {/* Center: Figma Navigation Links */}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { CERTIFICATIONS, CONTACT_INFO } from "@/data/evergreen";
 import { PRODUCT_PAGES } from "@/data/sitePages";
+import { EvergreenFooterSealLogo } from "@/components/EvergreenLogo";
 
 export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
   return (
@@ -39,13 +40,8 @@ export default function Footer({ darkBand = false }: { darkBand?: boolean }) {
           <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-12">
             {/* Col 1: Brand & Certified Credentials */}
             <div className="lg:col-span-4">
-              <Link href="/" className="inline-flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#84D00B] font-heading text-xs font-bold text-[#14181B]">
-                  Mn
-                </span>
-                <span className="font-heading text-lg font-semibold tracking-tight text-white">
-                  Evergreen Minerals
-                </span>
+              <Link href="/" className="inline-flex items-center" aria-label="Evergreen Minerals Home">
+                <EvergreenFooterSealLogo className="h-24 w-24 sm:h-28 sm:w-28" />
               </Link>
 
               <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/65 sm:text-[13px]">
