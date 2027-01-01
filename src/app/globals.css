@@ -28,14 +28,33 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-primary);
   color: var(--ink-primary);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-primary);
   color: var(--ink-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent iOS Safari forced page zoom when tapping inputs on phones */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 h1,

@@ -34,8 +34,9 @@ const PREFETCH_ROUTES = [
 export default function EvergreenRobotBuddy() {
   const router = useRouter();
 
-  // Default top-left position safely below the floating navbar
+  // Desktop: top-left below navbar; Phone (<640px): cozy bottom-left corner so it never covers hero titles
   const [pos, setPos] = useState({ x: 14, y: 96 });
+  const [isMobileView, setIsMobileView] = useState(false);
   const [mood, setMood] = useState<RobotMood>("idle");
   const [showHelp, setShowHelp] = useState(false);
   const [isBlinking, setIsBlinking] = useState(false);
@@ -76,6 +77,12 @@ export default function EvergreenRobotBuddy() {
   useEffect(() => {
     setMounted(true);
 
+    // Place in cozy bottom-left corner on phones initially so hero text is 100% unobstructed
+    if (window.innerWidth < 640) {
+      setIsMobileView(true);
+      setPos({ x: 8, y: Math.max(84, window.innerHeight - 98) });
+    }
+
     // Pre-warm all main routes in the background so every click navigates INSTANTLY!
     const warmTimer = window.setTimeout(() => {
       PREFETCH_ROUTES.forEach((route) => {
@@ -88,13 +95,15 @@ export default function EvergreenRobotBuddy() {
     }, 350);
 
     const clampToViewport = () => {
-      const size = window.innerWidth < 640 ? 104 : 126;
+      const mobile = window.innerWidth < 640;
+      setIsMobileView(mobile);
+      const sizeW = mobile ? 76 : 126;
+      const sizeH = mobile ? 84 : 136;
       setPos((p) => ({
-        x: Math.max(4, Math.min(window.innerWidth - size - 4, p.x)),
-        y: Math.max(88, Math.min(window.innerHeight - size - 10, p.y)),
+        x: Math.max(4, Math.min(window.innerWidth - sizeW - 4, p.x)),
+        y: Math.max(76, Math.min(window.innerHeight - sizeH - 12, p.y)),
       }));
     };
-    clampToViewport();
     window.addEventListener("resize", clampToViewport);
     return () => {
       window.clearTimeout(warmTimer);
@@ -171,7 +180,8 @@ export default function EvergreenRobotBuddy() {
       // ignore
     }
 
-    const robotW = window.innerWidth < 640 ? 104 : 126;
+    const mobile = window.innerWidth < 640;
+    const robotW = mobile ? 76 : 126;
 
     const headerLinks = Array.from(
       document.querySelectorAll<HTMLAnchorElement>("header a[href]")
@@ -244,11 +254,15 @@ export default function EvergreenRobotBuddy() {
           router.push(href);
         }, 180);
 
-        // Settle cleanly below navbar with happy smile
+        // Settle cleanly below navbar on desktop, or cozy bottom-left corner on phone
         const tSettle = window.setTimeout(() => {
           setClickRipple(null);
           setMood("happy");
-          setPos((p) => ({ x: p.x, y: Math.max(96, p.y + 34) }));
+          if (window.innerWidth < 640) {
+            setPos({ x: 8, y: Math.max(84, window.innerHeight - 98) });
+          } else {
+            setPos((p) => ({ x: p.x, y: Math.max(96, p.y + 34) }));
+          }
         }, 560);
 
         const tIdle = window.setTimeout(() => {
@@ -290,9 +304,11 @@ export default function EvergreenRobotBuddy() {
     }
 
     if (d.moved) {
-      const size = window.innerWidth < 640 ? 104 : 126;
-      const nextX = Math.max(4, Math.min(window.innerWidth - size - 4, d.origX + dx));
-      const nextY = Math.max(88, Math.min(window.innerHeight - size - 10, d.origY + dy));
+      const mobile = window.innerWidth < 640;
+      const sizeW = mobile ? 76 : 126;
+      const sizeH = mobile ? 84 : 136;
+      const nextX = Math.max(4, Math.min(window.innerWidth - sizeW - 4, d.origX + dx));
+      const nextY = Math.max(76, Math.min(window.innerHeight - sizeH - 12, d.origY + dy));
       setPos({ x: nextX, y: nextY });
     }
   };
@@ -362,7 +378,7 @@ export default function EvergreenRobotBuddy() {
               }
             }}
             style={{ touchAction: "none" }}
-            className="pointer-events-auto relative h-[112px] w-[104px] cursor-grab active:cursor-grabbing sm:h-[136px] sm:w-[126px]"
+            className="pointer-events-auto relative h-[84px] w-[76px] cursor-grab active:cursor-grabbing sm:h-[136px] sm:w-[126px]"
           >
             {/* Soft ambient ground shadow OR glowing lime booster aura while flying */}
             <div
@@ -407,12 +423,16 @@ export default function EvergreenRobotBuddy() {
             )}
           </div>
 
-          {/* Cute Speech Bubble ("Main aap ki kya help kar sakta hoon?") */}
+          {/* Cute Speech Bubble — Fixed viewport-clamped card on phones so it NEVER overflows 320px-430px screens! */}
           {showHelp && (
             <div
-              className={`pointer-events-auto animate-step-enter absolute z-50 w-[270px] rounded-[10px] border border-[#84D00B]/45 bg-[#14191F]/96 p-4 text-white shadow-2xl shadow-black/40 backdrop-blur-md sm:w-[295px] ${
-                openBubbleRight ? "left-[106px] sm:left-[130px]" : "right-[106px] sm:right-[130px]"
-              } ${openBubbleDown ? "top-2" : "bottom-2"}`}
+              className={`pointer-events-auto animate-step-enter z-50 rounded-[10px] border border-[#84D00B]/45 bg-[#14191F]/96 p-4 text-white shadow-2xl shadow-black/40 backdrop-blur-md ${
+                isMobileView
+                  ? "fixed right-3 bottom-24 left-3 mx-auto max-w-[340px]"
+                  : `absolute w-[295px] ${
+                      openBubbleRight ? "left-[130px]" : "right-[130px]"
+                    } ${openBubbleDown ? "top-2" : "bottom-2"}`
+              }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>

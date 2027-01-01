@@ -216,9 +216,9 @@ export default function AboutSatelliteScroll() {
     <section
       ref={sectionRef}
       aria-hidden="true"
-      className="relative h-[260vh] bg-[#14181B] sm:h-[320vh]"
+      className="relative h-[210vh] bg-[#14181B] sm:h-[320vh]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <img
           src={assetPath("/frames/satellite/poster.jpg")}
           alt=""

@@ -153,8 +153,8 @@ export default function ProjectsPage() {
                 </h2>
               </div>
 
-              {/* Category Filter Tabs */}
-              <div className="flex flex-wrap gap-2">
+              {/* Category Filter Tabs — Horizontal Touch Scroll on Phones */}
+              <div className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
                 {CATEGORIES.map((cat) => {
                   const active = cat === activeCategory;
                   return (
@@ -162,7 +162,7 @@ export default function ProjectsPage() {
                       key={cat}
                       type="button"
                       onClick={() => setActiveCategory(cat)}
-                      className={`rounded-[4px] px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      className={`shrink-0 whitespace-nowrap rounded-[4px] px-4 py-2.5 text-xs font-semibold transition-colors ${
                         active
                           ? "bg-[#84D00B] text-[#14181B]"
                           : "border border-black/12 bg-white text-[#4A5056] hover:border-black/30"

@@ -736,6 +736,8 @@ export default function HeroScrollCanvas({
     };
   }, []);
 
+  const touchStartXRef = useRef<number | null>(null);
+
   const totalSlides = SHOWCASE_ITEMS.length;
   const slideStepDir =
     (activeSlideIdx - prevSlideIdx + totalSlides) % totalSlides === 1 ? 1 : -1;
@@ -744,13 +746,13 @@ export default function HeroScrollCanvas({
     <section
       id="origin"
       ref={sectionRef}
-      className="relative h-[760vh] w-full bg-[#FDFCFA]"
+      className="relative h-[560vh] w-full bg-[#FDFCFA] sm:h-[760vh]"
       aria-label="Manganese 720-Frame 3D Scroll Journey & Product Showcase"
     >
       <div
         id="products"
         ref={stickyRef}
-        className="sticky top-0 h-screen w-full overflow-hidden"
+        className="sticky top-0 h-[100svh] w-full overflow-hidden"
         style={{ backgroundColor: "#121518" }}
       >
         {/* Instant 1080p First-Frame Poster while Frame 0 decodes */}
@@ -875,19 +877,19 @@ export default function HeroScrollCanvas({
               "--side-push": "84px",
             } as CSSProperties
           }
-          className="absolute inset-0 z-20 flex flex-col justify-between pt-22 pb-6 sm:pt-25 sm:pb-8 lg:pt-27 lg:pb-9"
+          className="absolute inset-0 z-20 flex flex-col justify-between pt-18 pb-4 sm:pt-25 sm:pb-8 lg:pt-27 lg:pb-9"
         >
           {/* Top 2-Column Editorial Row */}
-          <div className="mx-auto grid w-full max-w-[1220px] grid-cols-1 items-start gap-5 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mx-auto grid w-full max-w-[1220px] grid-cols-1 items-start gap-3 px-4 sm:gap-5 sm:px-10 lg:grid-cols-12 lg:gap-12">
             <div
               ref={productHeaderLeftRef}
               style={{ opacity: 0 }}
               className="will-change-[transform,opacity] lg:col-span-6"
             >
-              <p className="text-xs font-medium tracking-[0.04em] text-[#75BE0E] uppercase sm:text-[13px]">
+              <p className="text-[11px] font-medium tracking-[0.04em] text-[#75BE0E] uppercase sm:text-[13px]">
                 OUR PRODUCTS
               </p>
-              <h2 className="font-heading mt-2 text-3xl font-medium leading-[1.15] tracking-[-0.02em] text-[#0E1215] sm:text-4xl lg:text-[46px]">
+              <h2 className="font-heading mt-1 text-2xl font-medium leading-[1.15] tracking-[-0.02em] text-[#0E1215] sm:mt-2 sm:text-4xl lg:text-[46px]">
                 Manganese Materials For
                 <br />
                 Industrial Performance.
@@ -899,14 +901,14 @@ export default function HeroScrollCanvas({
               style={{ opacity: 0 }}
               className="will-change-[transform,opacity] lg:col-span-6 lg:pt-5 lg:pl-10"
             >
-              <p className="max-w-[465px] text-xs leading-[1.55] text-[#22272B] sm:text-[15px]">
+              <p className="hidden max-w-[465px] text-xs leading-[1.55] text-[#22272B] sm:block sm:text-[15px]">
                 Product names, grades and specifications are intentionally
                 withheld until the official Evergreen catalogue is verified.
               </p>
-              <div className="mt-5">
+              <div className="mt-2 sm:mt-5">
                 <Link
-                  href="/projects#catalogue"
-                  className="inline-flex h-[48px] min-w-[240px] items-center justify-center gap-3 rounded-[4px] bg-[#8EDF16] px-8 text-sm font-medium text-[#111518] transition-all hover:bg-[#81CD0F] active:scale-[0.99] sm:h-[52px] sm:min-w-[295px] sm:text-[15px]"
+                  href="/products"
+                  className="inline-flex h-10 min-w-[200px] items-center justify-center gap-2.5 rounded-[4px] bg-[#8EDF16] px-5 text-xs font-medium text-[#111518] transition-all hover:bg-[#81CD0F] active:scale-[0.99] sm:h-[52px] sm:min-w-[295px] sm:gap-3 sm:px-8 sm:text-[15px]"
                 >
                   <span>Explore All Products</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -916,11 +918,26 @@ export default function HeroScrollCanvas({
           </div>
 
           {/*
-            GPU-Composited 5-Plate Continuous Arc Stage:
+            GPU-Composited 5-Plate Continuous Arc Stage (with mobile thumb-swipe support):
             Every plate keeps a single permanent DOM node anchored at left:50% top:46% and
             animates ONLY translate3d() + scale() + opacity along one smooth curve.
           */}
-          <div className="relative my-auto h-[185px] w-full sm:h-[225px] lg:h-[255px]">
+          <div
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartXRef.current === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+              const deltaX = endX - touchStartXRef.current;
+              touchStartXRef.current = null;
+              if (Math.abs(deltaX) > 36) {
+                if (deltaX < 0) handleNextProduct();
+                else handlePrevProduct();
+              }
+            }}
+            className="relative my-auto h-[165px] w-full sm:h-[225px] lg:h-[255px]"
+          >
             {/* Static invisible layout reference for 1:1 Canvas Frame 719 landing measurement */}
             <div
               ref={centerPlateTargetRef}

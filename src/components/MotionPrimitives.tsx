@@ -270,17 +270,17 @@ export function GetInTouchCTA({
                   {description}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-4 lg:justify-end">
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#84D00B] px-4 py-3 text-xs font-semibold text-[#14181B] transition-all hover:-translate-y-0.5 hover:bg-[#75B908]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[8px] bg-[#84D00B] px-6 py-3 text-xs font-semibold text-[#14181B] transition-all hover:-translate-y-0.5 hover:bg-[#75B908]"
                 >
                   <span>{primaryLabel}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href={secondaryHref}
-                  className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 bg-white/5 px-4 py-3 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#84D00B] hover:text-[#84D00B]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[8px] border border-white/25 bg-white/5 px-6 py-3 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#84D00B] hover:text-[#84D00B]"
                 >
                   <span>{secondaryLabel}</span>
                 </Link>
@@ -300,9 +300,10 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp with Evergreen Minerals"
-      className="group fixed right-4 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#1FB858] sm:right-6 sm:bottom-6"
+      style={{ bottom: "max(16px, env(safe-area-inset-bottom))" }}
+      className="group fixed right-4 z-40 inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:bg-[#1FB858] active:scale-95 sm:right-6"
     >
-      <MessageCircle className="h-4 w-4 shrink-0" />
+      <MessageCircle className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
       <span className="hidden sm:inline">WhatsApp Enquiry</span>
     </a>
   );
